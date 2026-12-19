@@ -15,9 +15,14 @@ import {
   ExternalLink,
   CheckCircle2,
   AlertCircle,
+  Lock,
 } from 'lucide-react';
 import { useAdmin } from '../context/useAdmin';
 import '../styles/admin.css';
+
+const ADMIN_AUTH_KEY = 'alriz_admin_auth';
+const ADMIN_USERNAME = 'mohammed';
+const ADMIN_PASSWORD = 'maideen@2001';
 
 const PAGE_META = {
   '/admin': { title: 'Dashboard', subtitle: 'Overview of kitchen orders, revenue & menu activity' },
@@ -31,9 +36,145 @@ const PAGE_META = {
 
 const DashboardLayout = () => {
   const { counts, settings, toast } = useAdmin();
+  const [isAuthenticated, setIsAuthenticated] = useState(
+    () => sessionStorage.getItem(ADMIN_AUTH_KEY) === 'true'
+  );
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [authError, setAuthError] = useState('');
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { pathname } = useLocation();
+
+  const handleLogin = (e) => {
+    e.preventDefault();
+    if (username.trim() === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+      sessionStorage.setItem(ADMIN_AUTH_KEY, 'true');
+      setIsAuthenticated(true);
+      setAuthError('');
+    } else {
+      setAuthError('Invalid username or password');
+    }
+  };
+
+  if (!isAuthenticated) {
+    return (
+      <div
+        className="admin-shell"
+        style={{
+          minHeight: '100vh',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '24px',
+        }}
+      >
+        <form
+          onSubmit={handleLogin}
+          style={{
+            width: '100%',
+            maxWidth: '380px',
+            background: 'rgba(10, 46, 28, 0.95)',
+            border: '1px solid rgba(212, 175, 55, 0.25)',
+            borderRadius: '16px',
+            padding: '32px',
+            boxShadow: '0 20px 50px rgba(0, 0, 0, 0.4)',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
+            <Lock size={20} color="#d4af37" />
+            <h1 style={{ margin: 0, fontSize: '20px', color: '#f5efe0', fontWeight: 700 }}>
+              Admin Login
+            </h1>
+          </div>
+          <p style={{ margin: '0 0 24px', fontSize: '13px', color: '#b7c7bd' }}>
+            Sign in to access Al-Riz Biriyani Admin Panel
+          </p>
+
+          <div style={{ marginBottom: '16px' }}>
+            <label style={{ display: 'block', fontSize: '12px', color: '#d4af37', marginBottom: '6px' }}>
+              Username
+            </label>
+            <input
+              type="text"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder="Enter username"
+              autoComplete="username"
+              required
+              style={{
+                width: '100%',
+                padding: '10px 12px',
+                borderRadius: '8px',
+                border: '1px solid rgba(255,255,255,0.15)',
+                background: 'rgba(0,0,0,0.25)',
+                color: '#fff',
+                fontSize: '14px',
+                boxSizing: 'border-box',
+              }}
+            />
+          </div>
+
+          <div style={{ marginBottom: '20px' }}>
+            <label style={{ display: 'block', fontSize: '12px', color: '#d4af37', marginBottom: '6px' }}>
+              Password
+            </label>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Enter password"
+              autoComplete="current-password"
+              required
+              style={{
+                width: '100%',
+                padding: '10px 12px',
+                borderRadius: '8px',
+                border: '1px solid rgba(255,255,255,0.15)',
+                background: 'rgba(0,0,0,0.25)',
+                color: '#fff',
+                fontSize: '14px',
+                boxSizing: 'border-box',
+              }}
+            />
+          </div>
+
+          {authError && (
+            <div
+              style={{
+                marginBottom: '16px',
+                padding: '8px 12px',
+                borderRadius: '8px',
+                background: 'rgba(220, 38, 38, 0.15)',
+                border: '1px solid rgba(220, 38, 38, 0.4)',
+                color: '#fca5a5',
+                fontSize: '13px',
+              }}
+            >
+              {authError}
+            </div>
+          )}
+
+          <button
+            type="submit"
+            style={{
+              width: '100%',
+              padding: '11px',
+              borderRadius: '8px',
+              border: 'none',
+              background: '#d4af37',
+              color: '#06301b',
+              fontWeight: 700,
+              fontSize: '14px',
+              cursor: 'pointer',
+            }}
+          >
+            Sign In
+          </button>
+        </form>
+      </div>
+    );
+  }
 
   const normalizedPath =
     pathname.endsWith('/') && pathname.length > 1 ? pathname.slice(0, -1) : pathname;
