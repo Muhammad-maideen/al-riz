@@ -314,7 +314,7 @@ const Navbar = () => {
           <button
             type="button"
             className="mobile-top-icon-btn"
-            onClick={() => navigate('/book')}
+            onClick={() => navigate('/profile')}
             aria-label="Profile"
           >
             <CircleUserRound size={21} strokeWidth={2} />
@@ -323,13 +323,7 @@ const Navbar = () => {
           <button
             type="button"
             className="mobile-top-icon-btn mobile-top-cart-btn"
-            onClick={() => {
-              if (totalItems > 0) {
-                openCheckout();
-              } else {
-                navigate('/book');
-              }
-            }}
+            onClick={() => navigate('/book')}
             aria-label="Open cart"
           >
             <ShoppingBag size={19} strokeWidth={2.2} />

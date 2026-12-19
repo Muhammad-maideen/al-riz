@@ -20,6 +20,7 @@ const lazyWithRetry = (importer) =>
 const DashboardLayout = lazyWithRetry(() => import('../layouts/DashboardLayout'));
 const Menu = lazyWithRetry(() => import('../pages/Menu'));
 const BookTable = lazyWithRetry(() => import('../pages/BookTable'));
+const ProfilePage = lazyWithRetry(() => import('../pages/ProfilePage'));
 const About = lazyWithRetry(() => import('../pages/About'));
 const Contact = lazyWithRetry(() => import('../pages/Contact'));
 const AdminDashboard = lazyWithRetry(() => import('../pages/admin/AdminDashboard'));
@@ -49,6 +50,7 @@ const AppRoutes = () => {
         <Route index element={<Home />} />
         <Route path="menu" element={<Menu />} />
         <Route path="book" element={<BookTable />} />
+        <Route path="profile" element={<ProfilePage />} />
         <Route path="about" element={<About />} />
         <Route path="contact" element={<Contact />} />
         <Route
