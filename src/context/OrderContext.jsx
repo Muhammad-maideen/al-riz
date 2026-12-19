@@ -21,6 +21,18 @@ import {
 } from '../utils/whatsappOrder';
 
 const REGISTERED_CUSTOMER_KEY = 'alriz_registered_customer';
+const CART_STORAGE_KEY = 'alriz_cart_items_v1';
+
+const loadSavedCart = () => {
+  try {
+    const raw = localStorage.getItem(CART_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+};
 
 const EMPTY_CUSTOMER_FORM = {
   name: '',
@@ -49,7 +61,15 @@ export const OrderProvider = ({ children }) => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const { settings } = useAdmin();
-  const [cart, setCart] = useState([]);
+  const [cart, setCart] = useState(loadSavedCart);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+    } catch {
+      // ignore storage errors
+    }
+  }, [cart]);
   const [customizingTarget, setCustomizingTarget] = useState(null);
   const [orderError, setOrderError] = useState('');
   const [placedOrder, setPlacedOrder] = useState(null);

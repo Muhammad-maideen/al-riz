@@ -169,6 +169,7 @@ const PollachiDeliveryMap = ({ customerForm, setCustomerForm, compact = false })
 
       <div
         style={{
+          position: 'relative',
           width: '100%',
           borderRadius: compact ? '14px' : '12px',
           overflow: 'hidden',
@@ -179,9 +180,14 @@ const PollachiDeliveryMap = ({ customerForm, setCustomerForm, compact = false })
         <iframe
           title="Pollachi Delivery Area Map"
           src={buildGoogleMapsEmbedUrl(activeLat, activeLng)}
-          width="100%"
-          height="100%"
-          style={{ border: 0, display: 'block', width: '100%', height: '100%' }}
+          style={{
+            position: 'absolute',
+            inset: 0,
+            border: 0,
+            display: 'block',
+            width: '100%',
+            height: '100%',
+          }}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
         />
