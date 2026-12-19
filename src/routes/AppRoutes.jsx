@@ -3,18 +3,32 @@ import { Routes, Route, Link, Navigate } from 'react-router-dom';
 import MainLayout from '../layouts/MainLayout';
 import Home from '../pages/Home';
 
-const DashboardLayout = lazy(() => import('../layouts/DashboardLayout'));
-const Menu = lazy(() => import('../pages/Menu'));
-const BookTable = lazy(() => import('../pages/BookTable'));
-const About = lazy(() => import('../pages/About'));
-const Contact = lazy(() => import('../pages/Contact'));
-const AdminDashboard = lazy(() => import('../pages/admin/AdminDashboard'));
-const AdminCategories = lazy(() => import('../pages/admin/AdminCategories'));
-const AdminDishes = lazy(() => import('../pages/admin/AdminDishes'));
-const AdminCombos = lazy(() => import('../pages/admin/AdminCombos'));
-const AdminOffers = lazy(() => import('../pages/admin/AdminOffers'));
-const AdminCoupons = lazy(() => import('../pages/admin/AdminCoupons'));
-const AdminSettings = lazy(() => import('../pages/admin/AdminSettings'));
+const lazyWithRetry = (importer) =>
+  lazy(() =>
+    importer().catch((err) => {
+      const hasReloaded = sessionStorage.getItem('alriz_chunk_reload');
+      if (!hasReloaded) {
+        sessionStorage.setItem('alriz_chunk_reload', '1');
+        window.location.reload();
+        return new Promise(() => {});
+      }
+      sessionStorage.removeItem('alriz_chunk_reload');
+      throw err;
+    })
+  );
+
+const DashboardLayout = lazyWithRetry(() => import('../layouts/DashboardLayout'));
+const Menu = lazyWithRetry(() => import('../pages/Menu'));
+const BookTable = lazyWithRetry(() => import('../pages/BookTable'));
+const About = lazyWithRetry(() => import('../pages/About'));
+const Contact = lazyWithRetry(() => import('../pages/Contact'));
+const AdminDashboard = lazyWithRetry(() => import('../pages/admin/AdminDashboard'));
+const AdminCategories = lazyWithRetry(() => import('../pages/admin/AdminCategories'));
+const AdminDishes = lazyWithRetry(() => import('../pages/admin/AdminDishes'));
+const AdminCombos = lazyWithRetry(() => import('../pages/admin/AdminCombos'));
+const AdminOffers = lazyWithRetry(() => import('../pages/admin/AdminOffers'));
+const AdminCoupons = lazyWithRetry(() => import('../pages/admin/AdminCoupons'));
+const AdminSettings = lazyWithRetry(() => import('../pages/admin/AdminSettings'));
 
 const AppRoutes = () => {
   return (
