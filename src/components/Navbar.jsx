@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { animate } from 'framer-motion';
-import { CircleUserRound, ShoppingBag } from 'lucide-react';
+import { CircleUserRound, ShoppingBag, X, User, Phone, MapPin, ArrowRight } from 'lucide-react';
 import { useOrder } from '../context/useOrder';
 
 /* Crisp solid restaurant-related icons */
@@ -158,8 +158,12 @@ function buildBottomNavPath(width, activeCenterX) {
 }
 
 const Navbar = () => {
-  const { totalItems, openCheckout } = useOrder();
+  const { totalItems, customerForm } = useOrder();
   const navigate = useNavigate();
+  const [profileDrawerOpen, setProfileDrawerOpen] = useState(false);
+  const profileInitial = customerForm?.name?.trim()
+    ? customerForm.name.trim().charAt(0).toUpperCase()
+    : '';
   const [isScrolled, setIsScrolled] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
   const [barWidth, setBarWidth] = useState(360);
@@ -314,10 +318,14 @@ const Navbar = () => {
           <button
             type="button"
             className="mobile-top-icon-btn"
-            onClick={() => navigate('/profile')}
+            onClick={() => setProfileDrawerOpen(true)}
             aria-label="Profile"
           >
-            <CircleUserRound size={21} strokeWidth={2} />
+            {profileInitial ? (
+              <span className="mobile-top-avatar">{profileInitial}</span>
+            ) : (
+              <CircleUserRound size={21} strokeWidth={2} />
+            )}
           </button>
 
           <button
@@ -333,6 +341,139 @@ const Navbar = () => {
           </button>
         </div>
       </header>
+
+      {/* Mobile Profile Drawer */}
+      {profileDrawerOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Customer Profile"
+          onClick={() => setProfileDrawerOpen(false)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 220,
+            backgroundColor: 'rgba(0, 0, 0, 0.55)',
+            display: 'flex',
+            justifyContent: 'flex-end',
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: 'min(86vw, 340px)',
+              height: '100%',
+              backgroundColor: '#062615',
+              borderLeft: '1px solid rgba(212, 175, 55, 0.25)',
+              padding: '20px 18px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '16px',
+              boxShadow: '-12px 0 32px rgba(0, 0, 0, 0.45)',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <span className="mobile-top-avatar" style={{ width: '34px', height: '34px', fontSize: '15px' }}>
+                  {profileInitial || <User size={16} />}
+                </span>
+                <div>
+                  <div style={{ fontSize: '15px', fontWeight: 700, color: '#FFFFFF' }}>
+                    {customerForm?.name?.trim() || 'Guest Customer'}
+                  </div>
+                  <div style={{ fontSize: '11.5px', color: 'rgba(242, 226, 196, 0.68)' }}>
+                    Al-Riz Profile
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setProfileDrawerOpen(false)}
+                aria-label="Close profile drawer"
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  color: '#F2E2C4',
+                  cursor: 'pointer',
+                  padding: '4px',
+                }}
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <div
+              style={{
+                padding: '14px',
+                borderRadius: '14px',
+                backgroundColor: 'rgba(4, 18, 10, 0.65)',
+                border: '1px solid rgba(242, 226, 196, 0.12)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '10px',
+                fontSize: '13px',
+                color: '#F4F4F4',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <Phone size={14} color="var(--color-saffron-gold)" />
+                <span>{customerForm?.phone?.trim() || 'No mobile number saved'}</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
+                <MapPin size={14} color="var(--color-saffron-gold)" style={{ flexShrink: 0, marginTop: '2px' }} />
+                <span style={{ lineHeight: 1.4 }}>
+                  {customerForm?.address?.trim() || 'No delivery address saved'}
+                </span>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: 'auto' }}>
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={() => {
+                  setProfileDrawerOpen(false);
+                  navigate('/profile');
+                }}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px',
+                  width: '100%',
+                  padding: '12px 16px',
+                  fontSize: '13.5px',
+                  fontWeight: 700,
+                }}
+              >
+                {customerForm?.name?.trim() ? 'EDIT PROFILE' : 'COMPLETE PROFILE'}
+                <ArrowRight size={15} />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setProfileDrawerOpen(false);
+                  navigate('/book');
+                }}
+                style={{
+                  width: '100%',
+                  padding: '11px 16px',
+                  borderRadius: '999px',
+                  border: '1px solid rgba(242, 226, 196, 0.25)',
+                  background: 'transparent',
+                  color: '#F2E2C4',
+                  fontSize: '13px',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                }}
+              >
+                Go to Book Orders ({totalItems})
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <nav className={`navbar${isScrolled ? ' is-scrolled' : ''}${isHidden ? ' is-hidden' : ''}`}>
         <Link to="/" className="nav-brand" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>

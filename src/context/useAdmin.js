@@ -3,6 +3,62 @@ import { createContext, useContext } from 'react';
 export const ADMIN_STORAGE_KEY = 'alriz_admin_store_v2';
 export const STOREFRONT_ORDERS_KEY = 'alriz_storefront_orders_v1';
 export const ADMIN_CREDENTIALS_KEY = 'alriz_admin_credentials_v1';
+export const ADMIN_CUSTOMERS_KEY = 'alriz_admin_customers_v1';
+
+export const getRegisteredCustomers = () => {
+  try {
+    const raw = localStorage.getItem(ADMIN_CUSTOMERS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+};
+
+export const upsertRegisteredCustomer = (customer) => {
+  const name = (customer?.name || '').trim();
+  const phone = (customer?.phone || '').trim();
+  if (!name && !phone) return getRegisteredCustomers();
+
+  const existing = getRegisteredCustomers();
+  const now = new Date().toISOString();
+  const matchIdx = existing.findIndex(
+    (c) => (phone && c.phone === phone) || (name && c.name.toLowerCase() === name.toLowerCase())
+  );
+
+  const entry = {
+    id: matchIdx >= 0 ? existing[matchIdx].id : `cust-${Date.now()}`,
+    name,
+    phone,
+    address: (customer?.address || '').trim(),
+    location: customer?.location || null,
+    registeredAt: matchIdx >= 0 ? existing[matchIdx].registeredAt : now,
+    updatedAt: now,
+  };
+
+  const next =
+    matchIdx >= 0
+      ? existing.map((c, idx) => (idx === matchIdx ? entry : c))
+      : [entry, ...existing];
+
+  try {
+    localStorage.setItem(ADMIN_CUSTOMERS_KEY, JSON.stringify(next));
+  } catch {
+    // ignore storage errors
+  }
+  return next;
+};
+
+export const deleteRegisteredCustomer = (id) => {
+  const next = getRegisteredCustomers().filter((c) => c.id !== id);
+  try {
+    localStorage.setItem(ADMIN_CUSTOMERS_KEY, JSON.stringify(next));
+  } catch {
+    // ignore storage errors
+  }
+  return next;
+};
 
 export const DEFAULT_ADMIN_CREDENTIALS = {
   username: 'mohammed',

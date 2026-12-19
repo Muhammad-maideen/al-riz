@@ -7,6 +7,7 @@ import {
   Boxes,
   Percent,
   TicketPercent,
+  Users,
   Settings,
   Menu,
   X,
@@ -29,6 +30,7 @@ const PAGE_META = {
   '/admin/combos': { title: 'Combo', subtitle: 'Bundle biryani, parotta, 65 & phirni meal deals' },
   '/admin/offers': { title: 'Offers', subtitle: 'Configure seasonal banners & automatic discounts' },
   '/admin/coupons': { title: 'Coupons', subtitle: 'Create & track promo codes for customer checkout' },
+  '/admin/customers': { title: 'Customers', subtitle: 'Registered customer profiles & delivery addresses' },
   '/admin/settings': { title: 'Settings', subtitle: 'Restaurant profile, dum batch timings & fees' },
 };
 
@@ -194,6 +196,7 @@ const DashboardLayout = () => {
     { to: '/admin/combos', label: 'Combo', icon: Boxes, count: counts.combos },
     { to: '/admin/offers', label: 'Offers', icon: Percent, count: counts.offers },
     { to: '/admin/coupons', label: 'Coupons', icon: TicketPercent, count: counts.coupons },
+    { to: '/admin/customers', label: 'Customers', icon: Users },
     { to: '/admin/settings', label: 'Settings', icon: Settings },
   ];
 

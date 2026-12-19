@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { User, Phone, MapPin, CheckCircle2, Save } from 'lucide-react';
 import { useOrder } from '../context/useOrder';
+import { upsertRegisteredCustomer } from '../context/useAdmin';
 import PollachiDeliveryMap from '../components/PollachiDeliveryMap';
 
 const ProfilePage = () => {
@@ -14,6 +15,7 @@ const ProfilePage = () => {
     } catch {
       // ignore storage errors
     }
+    upsertRegisteredCustomer(customerForm);
     setSavedNotice(true);
     setTimeout(() => setSavedNotice(false), 2500);
   };

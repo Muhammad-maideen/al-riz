@@ -29,6 +29,7 @@ const AdminDishes = lazyWithRetry(() => import('../pages/admin/AdminDishes'));
 const AdminCombos = lazyWithRetry(() => import('../pages/admin/AdminCombos'));
 const AdminOffers = lazyWithRetry(() => import('../pages/admin/AdminOffers'));
 const AdminCoupons = lazyWithRetry(() => import('../pages/admin/AdminCoupons'));
+const AdminCustomers = lazyWithRetry(() => import('../pages/admin/AdminCustomers'));
 const AdminSettings = lazyWithRetry(() => import('../pages/admin/AdminSettings'));
 
 const AppRoutes = () => {
@@ -42,6 +43,7 @@ const AppRoutes = () => {
         <Route path="combos" element={<AdminCombos />} />
         <Route path="offers" element={<AdminOffers />} />
         <Route path="coupons" element={<AdminCoupons />} />
+        <Route path="customers" element={<AdminCustomers />} />
         <Route path="settings" element={<AdminSettings />} />
         <Route path="*" element={<Navigate to="/admin" replace />} />
       </Route>
