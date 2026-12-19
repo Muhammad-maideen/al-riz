@@ -1,12 +1,54 @@
 import React, { useState } from 'react';
-import { Save, RotateCcw, Store, Clock, IndianRupee, Bell } from 'lucide-react';
-import { useAdmin, DEFAULT_ADMIN_SETTINGS } from '../../context/useAdmin';
+import { Save, RotateCcw, Store, Clock, IndianRupee, Bell, ShieldCheck, Eye, EyeOff, KeyRound } from 'lucide-react';
+import {
+  useAdmin,
+  DEFAULT_ADMIN_SETTINGS,
+  getAdminCredentials,
+  saveAdminCredentials,
+} from '../../context/useAdmin';
 import { ToggleSwitch, ConfirmDialog } from '../../components/admin/AdminUI';
 
 const AdminSettings = () => {
   const { settings, updateSettings, resetDemoData } = useAdmin();
   const [form, setForm] = useState(settings);
   const [confirmReset, setConfirmReset] = useState(false);
+
+  const [savedCreds, setSavedCreds] = useState(() => getAdminCredentials());
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+  const [credForm, setCredForm] = useState(() => ({
+    username: getAdminCredentials().username,
+    newPassword: '',
+    confirmPassword: '',
+  }));
+  const [credFeedback, setCredFeedback] = useState({ type: '', message: '' });
+
+  const handleUpdateCredentials = () => {
+    const trimmedUser = credForm.username.trim();
+    if (!trimmedUser) {
+      setCredFeedback({ type: 'error', message: 'Username cannot be empty.' });
+      return;
+    }
+    if (!credForm.newPassword || credForm.newPassword.length < 4) {
+      setCredFeedback({ type: 'error', message: 'New password must be at least 4 characters.' });
+      return;
+    }
+    if (credForm.newPassword !== credForm.confirmPassword) {
+      setCredFeedback({ type: 'error', message: 'New password and confirm password do not match.' });
+      return;
+    }
+
+    const updated = saveAdminCredentials({
+      username: trimmedUser,
+      password: credForm.newPassword,
+    });
+    setSavedCreds(updated);
+    setCredForm({
+      username: updated.username,
+      newPassword: '',
+      confirmPassword: '',
+    });
+    setCredFeedback({ type: 'success', message: 'Admin login credentials updated successfully.' });
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -397,6 +439,186 @@ const AdminSettings = () => {
             >
               All changes in Categories, Dish, Combo, Offers, Coupons &amp; Settings are persisted in
               your browser&apos;s local storage so your admin edits survive page refreshes.
+            </div>
+          </div>
+        </section>
+
+        {/* Admin Login Credentials */}
+        <section className="admin-card" style={{ gridColumn: '1 / -1' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+            <span className="admin-kpi-icon">
+              <ShieldCheck size={18} />
+            </span>
+            <div>
+              <h3 style={{ fontFamily: 'var(--font-salmond)', fontSize: '20px', color: '#FFFFFF' }}>
+                ADMIN LOGIN CREDENTIALS
+              </h3>
+              <p style={{ fontSize: '12px', color: 'rgba(242, 226, 196, 0.65)' }}>
+                View current admin panel login credentials or update your username &amp; password
+              </p>
+            </div>
+          </div>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+              gap: '16px',
+            }}
+          >
+            {/* Current Credentials Display */}
+            <div
+              style={{
+                padding: '16px',
+                borderRadius: '12px',
+                background: 'rgba(19, 59, 36, 0.45)',
+                border: '1px solid rgba(212, 175, 55, 0.18)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '12px',
+              }}
+            >
+              <div style={{ fontSize: '13px', fontWeight: 600, color: '#d4af37', letterSpacing: '0.03em' }}>
+                CURRENT CREDENTIALS
+              </div>
+
+              <div>
+                <div style={{ fontSize: '11.5px', color: 'rgba(242, 226, 196, 0.65)', marginBottom: '4px' }}>
+                  Username
+                </div>
+                <div
+                  style={{
+                    padding: '9px 12px',
+                    borderRadius: '8px',
+                    background: 'rgba(4, 18, 10, 0.65)',
+                    color: '#FFFFFF',
+                    fontSize: '13.5px',
+                    fontFamily: 'monospace',
+                  }}
+                >
+                  {savedCreds.username}
+                </div>
+              </div>
+
+              <div>
+                <div style={{ fontSize: '11.5px', color: 'rgba(242, 226, 196, 0.65)', marginBottom: '4px' }}>
+                  Password
+                </div>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '8px',
+                    padding: '9px 12px',
+                    borderRadius: '8px',
+                    background: 'rgba(4, 18, 10, 0.65)',
+                    color: '#FFFFFF',
+                    fontSize: '13.5px',
+                    fontFamily: 'monospace',
+                  }}
+                >
+                  <span>
+                    {showCurrentPassword ? savedCreds.password : '•'.repeat(savedCreds.password.length)}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setShowCurrentPassword((prev) => !prev)}
+                    aria-label={showCurrentPassword ? 'Hide password' : 'Show password'}
+                    style={{
+                      background: 'transparent',
+                      border: 'none',
+                      color: '#d4af37',
+                      cursor: 'pointer',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      padding: 0,
+                    }}
+                  >
+                    {showCurrentPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Change Credentials Form */}
+            <div
+              style={{
+                padding: '16px',
+                borderRadius: '12px',
+                background: 'rgba(19, 59, 36, 0.45)',
+                border: '1px solid rgba(255, 255, 255, 0.08)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '12px',
+              }}
+            >
+              <div style={{ fontSize: '13px', fontWeight: 600, color: '#FFFFFF', letterSpacing: '0.03em' }}>
+                CHANGE CREDENTIALS
+              </div>
+
+              <div>
+                <label className="admin-label">New Username</label>
+                <input
+                  type="text"
+                  value={credForm.username}
+                  onChange={(e) => setCredForm((p) => ({ ...p, username: e.target.value }))}
+                  placeholder="Enter new username"
+                  className="admin-input"
+                />
+              </div>
+
+              <div className="admin-form-grid">
+                <div>
+                  <label className="admin-label">New Password</label>
+                  <input
+                    type="password"
+                    value={credForm.newPassword}
+                    onChange={(e) => setCredForm((p) => ({ ...p, newPassword: e.target.value }))}
+                    placeholder="Min 4 characters"
+                    className="admin-input"
+                  />
+                </div>
+
+                <div>
+                  <label className="admin-label">Confirm Password</label>
+                  <input
+                    type="password"
+                    value={credForm.confirmPassword}
+                    onChange={(e) => setCredForm((p) => ({ ...p, confirmPassword: e.target.value }))}
+                    placeholder="Re-enter password"
+                    className="admin-input"
+                  />
+                </div>
+              </div>
+
+              {credFeedback.message && (
+                <div
+                  style={{
+                    fontSize: '12.5px',
+                    padding: '8px 10px',
+                    borderRadius: '8px',
+                    background:
+                      credFeedback.type === 'error'
+                        ? 'rgba(220, 38, 38, 0.18)'
+                        : 'rgba(22, 163, 74, 0.18)',
+                    color: credFeedback.type === 'error' ? '#fca5a5' : '#86efac',
+                  }}
+                >
+                  {credFeedback.message}
+                </div>
+              )}
+
+              <div>
+                <button
+                  type="button"
+                  onClick={handleUpdateCredentials}
+                  className="admin-btn admin-btn-primary"
+                >
+                  <KeyRound size={15} />
+                  Update Credentials
+                </button>
+              </div>
             </div>
           </div>
         </section>

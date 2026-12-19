@@ -2,6 +2,35 @@ import { createContext, useContext } from 'react';
 
 export const ADMIN_STORAGE_KEY = 'alriz_admin_store_v2';
 export const STOREFRONT_ORDERS_KEY = 'alriz_storefront_orders_v1';
+export const ADMIN_CREDENTIALS_KEY = 'alriz_admin_credentials_v1';
+
+export const DEFAULT_ADMIN_CREDENTIALS = {
+  username: 'mohammed',
+  password: 'maideen@2001',
+};
+
+export const getAdminCredentials = () => {
+  try {
+    const raw = localStorage.getItem(ADMIN_CREDENTIALS_KEY);
+    if (!raw) return DEFAULT_ADMIN_CREDENTIALS;
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed.username === 'string' && typeof parsed.password === 'string') {
+      return parsed;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return DEFAULT_ADMIN_CREDENTIALS;
+};
+
+export const saveAdminCredentials = ({ username, password }) => {
+  const next = {
+    username: username.trim(),
+    password,
+  };
+  localStorage.setItem(ADMIN_CREDENTIALS_KEY, JSON.stringify(next));
+  return next;
+};
 
 export const ADMIN_IMAGE_PRESETS = [
   { label: 'Chicken Biriyani', url: '/biryani-hero.jpg' },

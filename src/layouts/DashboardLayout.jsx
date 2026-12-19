@@ -12,17 +12,15 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
-  ExternalLink,
+  LogOut,
   CheckCircle2,
   AlertCircle,
   Lock,
 } from 'lucide-react';
-import { useAdmin } from '../context/useAdmin';
+import { useAdmin, getAdminCredentials } from '../context/useAdmin';
 import '../styles/admin.css';
 
 const ADMIN_AUTH_KEY = 'alriz_admin_auth';
-const ADMIN_USERNAME = 'mohammed';
-const ADMIN_PASSWORD = 'maideen@2001';
 
 const PAGE_META = {
   '/admin': { title: 'Dashboard', subtitle: 'Overview of kitchen orders, revenue & menu activity' },
@@ -48,13 +46,22 @@ const DashboardLayout = () => {
 
   const handleLogin = (e) => {
     e.preventDefault();
-    if (username.trim() === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+    const { username: validUsername, password: validPassword } = getAdminCredentials();
+    if (username.trim() === validUsername && password === validPassword) {
       sessionStorage.setItem(ADMIN_AUTH_KEY, 'true');
       setIsAuthenticated(true);
       setAuthError('');
     } else {
       setAuthError('Invalid username or password');
     }
+  };
+
+  const handleLogout = () => {
+    sessionStorage.removeItem(ADMIN_AUTH_KEY);
+    setIsAuthenticated(false);
+    setUsername('');
+    setPassword('');
+    setAuthError('');
   };
 
   if (!isAuthenticated) {
@@ -258,10 +265,16 @@ const DashboardLayout = () => {
         </nav>
 
         <div className="admin-sidebar-footer">
-          <Link to="/" className="admin-view-site-btn" title="View Live Storefront">
-            <ExternalLink size={15} />
-            {!collapsed && <span>View Live Site</span>}
-          </Link>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="admin-view-site-btn"
+            title="Logout"
+            style={{ width: '100%', cursor: 'pointer' }}
+          >
+            <LogOut size={15} />
+            {!collapsed && <span>Logout</span>}
+          </button>
         </div>
       </aside>
 
