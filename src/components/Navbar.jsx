@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { animate } from 'framer-motion';
+import { Search, ShoppingBag } from 'lucide-react';
 import { useOrder } from '../context/useOrder';
 
 /* Crisp solid restaurant-related icons */
@@ -157,7 +158,8 @@ function buildBottomNavPath(width, activeCenterX) {
 }
 
 const Navbar = () => {
-  const { totalItems } = useOrder();
+  const { totalItems, openCheckout } = useOrder();
+  const navigate = useNavigate();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
   const [barWidth, setBarWidth] = useState(360);
@@ -299,16 +301,42 @@ const Navbar = () => {
 
   return (
     <>
-      {/* Fixed Mobile App Top Status Bar */}
-      <header className="mobile-top-notch" aria-label="Mobile status bar">
-        <div className="mobile-top-notch-left">
-          <span className="mobile-top-time">{statusTime}</span>
-        </div>
+      {/* Mobile-only Top Header Bar (Logo left, Search & Cart right) */}
+      <header
+        className={`mobile-top-bar${isScrolled ? ' is-scrolled' : ''}`}
+        aria-label="Mobile navigation header"
+      >
+        <Link to="/" className="mobile-top-logo" aria-label="Al-Riz Biriyani Home">
+          <img src="/alriz-logo.png" alt="Al-Riz Biriyani" className="mobile-top-logo-img" />
+        </Link>
 
-        <div className="mobile-top-notch-right" aria-hidden="true">
-          <CellularSignalIcon online={isOnline} />
-          <WifiSignalIcon online={isOnline} />
-          <BatteryStatusIcon level={battery.level} charging={battery.charging} />
+        <div className="mobile-top-actions">
+          <button
+            type="button"
+            className="mobile-top-icon-btn"
+            onClick={() => navigate('/menu')}
+            aria-label="Search menu"
+          >
+            <Search size={19} strokeWidth={2.2} />
+          </button>
+
+          <button
+            type="button"
+            className="mobile-top-icon-btn mobile-top-cart-btn"
+            onClick={() => {
+              if (totalItems > 0) {
+                openCheckout();
+              } else {
+                navigate('/book');
+              }
+            }}
+            aria-label="Open cart"
+          >
+            <ShoppingBag size={19} strokeWidth={2.2} />
+            {totalItems > 0 && (
+              <span className="mobile-top-cart-badge">{totalItems}</span>
+            )}
+          </button>
         </div>
       </header>
 
