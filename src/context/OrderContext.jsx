@@ -288,11 +288,8 @@ export const OrderProvider = ({ children }) => {
 
     setCart([]);
     setOrderError('');
-    setPlacedOrder(newPlacedOrder);
+    setPlacedOrder(null);
     setIsCheckoutOpen(false);
-    if (pathname === '/book') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
 
     if (typeof window !== 'undefined') {
       const opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
@@ -300,6 +297,8 @@ export const OrderProvider = ({ children }) => {
         window.location.href = whatsappUrl;
       }
     }
+
+    navigate('/');
   };
 
   const handleStartNewOrder = useCallback(() => {
