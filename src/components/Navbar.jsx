@@ -158,7 +158,7 @@ function buildBottomNavPath(width, activeCenterX) {
 }
 
 const Navbar = () => {
-  const { cart, totalItems, grandTotal, customerForm } = useOrder();
+  const { cart, totalItems, grandTotal, customerForm, openCheckout } = useOrder();
   const navigate = useNavigate();
   const [profileDrawerOpen, setProfileDrawerOpen] = useState(false);
   const [cartDrawerOpen, setCartDrawerOpen] = useState(false);
@@ -617,7 +617,7 @@ const Navbar = () => {
                 className="btn-primary"
                 onClick={() => {
                   setCartDrawerOpen(false);
-                  navigate('/book');
+                  openCheckout();
                 }}
                 style={{
                   display: 'inline-flex',
