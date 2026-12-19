@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { animate } from 'framer-motion';
-import { User, ShoppingBag } from 'lucide-react';
+import { CircleUserRound, ShoppingBag } from 'lucide-react';
 import { useOrder } from '../context/useOrder';
 
 /* Crisp solid restaurant-related icons */
@@ -317,7 +317,7 @@ const Navbar = () => {
             onClick={() => navigate('/book')}
             aria-label="Profile"
           >
-            <User size={20} strokeWidth={2.2} />
+            <CircleUserRound size={21} strokeWidth={2} />
           </button>
 
           <button
