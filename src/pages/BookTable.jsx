@@ -88,12 +88,9 @@ const BookTable = () => {
         style={{
           position: 'relative',
           zIndex: 2,
-          paddingTop: isMobileApp ? '50px' : '110px',
-          paddingBottom: '36px',
-          paddingLeft: '5%',
-          paddingRight: '5%',
+          padding: '0px 5% 36px',
           maxWidth: '1400px',
-          margin: '0 auto',
+          margin: '0px auto',
         }}
       >
         {/* Simple Placed Order Widget */}
