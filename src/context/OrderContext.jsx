@@ -13,7 +13,7 @@ import CheckoutItemsList from '../components/CheckoutItemsList';
 import OrderSuccessWidget from '../components/OrderSuccessWidget';
 import PollachiDeliveryMap from '../components/PollachiDeliveryMap';
 import { OrderContext } from './useOrder';
-import { useAdmin } from './useAdmin';
+import { useAdmin, upsertRegisteredCustomer } from './useAdmin';
 import {
   buildWhatsAppOrderUrl,
   formatDisplayPhone,
@@ -281,6 +281,7 @@ export const OrderProvider = ({ children }) => {
       };
       localStorage.setItem(key, JSON.stringify([adminOrderRecord, ...existing].slice(0, 50)));
       localStorage.setItem(REGISTERED_CUSTOMER_KEY, JSON.stringify(registeredCustomer));
+      upsertRegisteredCustomer(registeredCustomer);
     } catch {
       // ignore storage errors
     }
