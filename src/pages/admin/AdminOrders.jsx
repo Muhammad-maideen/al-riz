@@ -31,6 +31,21 @@ const formatCustomization = (customization) => {
   return parts.join(' • ');
 };
 
+const parseItemsSummary = (summary) => {
+  if (!summary || typeof summary !== 'string') return [];
+  return summary
+    .split(',')
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => {
+      const match = part.match(/^(\d+)\s*[×xX]\s*(.+)$/);
+      if (match) {
+        return { qty: Number(match[1]), name: match[2].trim() };
+      }
+      return { qty: 1, name: part };
+    });
+};
+
 const AdminOrders = () => {
   const { orders, settings, updateOrderStatus, syncStorefrontOrders } = useAdmin();
   const [search, setSearch] = useState('');
@@ -299,58 +314,64 @@ const AdminOrders = () => {
                 Ordered Menus ({activeOrder.totalItems || activeOrder.items?.length || 0} items)
               </div>
 
-              {Array.isArray(activeOrder.items) && activeOrder.items.length > 0 ? (
-                <div style={{ display: 'grid', gap: '8px' }}>
-                  {activeOrder.items.map((line, idx) => {
-                    const customText = formatCustomization(line.customization);
-                    const lineTotal = (Number(line.unitPrice) || 0) * (Number(line.qty) || 1);
-                    return (
-                      <div
-                        key={`${line.id || line.name}-${idx}`}
-                        style={{
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          alignItems: 'flex-start',
-                          gap: '12px',
-                          padding: '10px 12px',
-                          borderRadius: '10px',
-                          background: 'rgba(255, 255, 255, 0.03)',
-                          border: '1px solid rgba(255, 255, 255, 0.06)',
-                        }}
-                      >
-                        <div>
-                          <div style={{ fontWeight: 600, color: '#FFFFFF', fontSize: '13.5px' }}>
-                            {line.qty}× {line.name}
-                          </div>
-                          {customText && (
-                            <div style={{ fontSize: '11.5px', color: 'rgba(242, 226, 196, 0.65)', marginTop: '2px' }}>
-                              {customText}
-                            </div>
-                          )}
-                          <div style={{ fontSize: '11.5px', color: 'rgba(242, 226, 196, 0.55)', marginTop: '2px' }}>
-                            {settings.currencySymbol} {line.unitPrice} each
-                          </div>
-                        </div>
-                        <div style={{ fontWeight: 700, color: '#FFFFFF', whiteSpace: 'nowrap' }}>
-                          {settings.currencySymbol} {lineTotal}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              ) : (
-                <div
-                  style={{
-                    padding: '12px',
-                    borderRadius: '10px',
-                    background: 'rgba(255, 255, 255, 0.03)',
-                    color: 'rgba(242, 226, 196, 0.85)',
-                    fontSize: '13px',
-                  }}
-                >
-                  {activeOrder.itemsSummary}
-                </div>
-              )}
+              {(() => {
+                const displayItems =
+                  Array.isArray(activeOrder.items) && activeOrder.items.length > 0
+                    ? activeOrder.items
+                    : parseItemsSummary(activeOrder.itemsSummary);
+
+                return (
+                  <div className="admin-table-wrap">
+                    <table className="admin-table">
+                      <thead>
+                        <tr>
+                          <th style={{ width: '48px' }}>#</th>
+                          <th>Menu Item</th>
+                          <th style={{ width: '70px', textAlign: 'center' }}>Qty</th>
+                          <th style={{ width: '110px', textAlign: 'right' }}>Total</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {displayItems.map((line, idx) => {
+                          const customText = formatCustomization(line.customization);
+                          const hasPrice = typeof line.unitPrice === 'number';
+                          const lineTotal = hasPrice
+                            ? line.unitPrice * (Number(line.qty) || 1)
+                            : null;
+                          return (
+                            <tr key={`${line.id || line.name}-${idx}`}>
+                              <td style={{ fontWeight: 700, color: 'var(--color-saffron-gold)' }}>
+                                {idx + 1}
+                              </td>
+                              <td>
+                                <div style={{ fontWeight: 600, color: '#FFFFFF', fontSize: '13.5px' }}>
+                                  {line.name}
+                                </div>
+                                {customText && (
+                                  <div style={{ fontSize: '11.5px', color: 'rgba(242, 226, 196, 0.65)', marginTop: '2px' }}>
+                                    {customText}
+                                  </div>
+                                )}
+                                {hasPrice && (
+                                  <div style={{ fontSize: '11.5px', color: 'rgba(242, 226, 196, 0.55)', marginTop: '2px' }}>
+                                    {settings.currencySymbol} {line.unitPrice} each
+                                  </div>
+                                )}
+                              </td>
+                              <td style={{ textAlign: 'center', fontWeight: 600, color: '#FFFFFF' }}>
+                                {line.qty}
+                              </td>
+                              <td style={{ textAlign: 'right', fontWeight: 700, color: '#FFFFFF', whiteSpace: 'nowrap' }}>
+                                {lineTotal !== null ? `${settings.currencySymbol} ${lineTotal}` : '—'}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                );
+              })()}
             </div>
 
             <div
