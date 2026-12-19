@@ -323,7 +323,7 @@ const AdminOrders = () => {
                 return (
                   <div
                     className="admin-table-wrap"
-                    style={{ maxHeight: '240px', overflowY: 'auto' }}
+                    style={{ maxHeight: '180px', overflowY: 'auto' }}
                   >
                     <table className="admin-table">
                       <thead>
