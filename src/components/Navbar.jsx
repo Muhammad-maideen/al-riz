@@ -158,9 +158,10 @@ function buildBottomNavPath(width, activeCenterX) {
 }
 
 const Navbar = () => {
-  const { totalItems, customerForm } = useOrder();
+  const { cart, totalItems, grandTotal, customerForm } = useOrder();
   const navigate = useNavigate();
   const [profileDrawerOpen, setProfileDrawerOpen] = useState(false);
+  const [cartDrawerOpen, setCartDrawerOpen] = useState(false);
   const profileInitial = customerForm?.name?.trim()
     ? customerForm.name.trim().charAt(0).toUpperCase()
     : '';
@@ -331,7 +332,7 @@ const Navbar = () => {
           <button
             type="button"
             className="mobile-top-icon-btn mobile-top-cart-btn"
-            onClick={() => navigate('/book')}
+            onClick={() => setCartDrawerOpen(true)}
             aria-label="Open cart"
           >
             <ShoppingBag size={19} strokeWidth={2.2} />
@@ -469,6 +470,168 @@ const Navbar = () => {
                 }}
               >
                 Go to Book Orders ({totalItems})
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Mobile Cart Drawer (Right to Left) */}
+      {cartDrawerOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Shopping Cart"
+          onClick={() => setCartDrawerOpen(false)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 220,
+            backgroundColor: 'rgba(0, 0, 0, 0.55)',
+            display: 'flex',
+            justifyContent: 'flex-end',
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: 'min(88vw, 360px)',
+              height: '100%',
+              backgroundColor: '#062615',
+              borderLeft: '1px solid rgba(212, 175, 55, 0.25)',
+              padding: '20px 18px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '14px',
+              boxShadow: '-12px 0 32px rgba(0, 0, 0, 0.45)',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <ShoppingBag size={18} color="var(--color-saffron-gold)" />
+                <span style={{ fontSize: '16px', fontWeight: 700, color: '#FFFFFF' }}>
+                  Your Cart ({totalItems})
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setCartDrawerOpen(false)}
+                aria-label="Close cart drawer"
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  color: '#F2E2C4',
+                  cursor: 'pointer',
+                  padding: '4px',
+                }}
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <div
+              style={{
+                flex: 1,
+                overflowY: 'auto',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '10px',
+              }}
+            >
+              {cart.length === 0 ? (
+                <div
+                  style={{
+                    padding: '32px 16px',
+                    textAlign: 'center',
+                    color: 'rgba(242, 226, 196, 0.68)',
+                    fontSize: '13.5px',
+                  }}
+                >
+                  Your cart is empty. Add dishes from the menu!
+                </div>
+              ) : (
+                cart.map((item, idx) => (
+                  <div
+                    key={item.lineKey || item.id || idx}
+                    style={{
+                      padding: '12px',
+                      borderRadius: '12px',
+                      backgroundColor: 'rgba(4, 18, 10, 0.65)',
+                      border: '1px solid rgba(242, 226, 196, 0.12)',
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      gap: '10px',
+                    }}
+                  >
+                    <div style={{ minWidth: 0 }}>
+                      <div
+                        style={{
+                          fontSize: '13.5px',
+                          fontWeight: 700,
+                          color: '#FFFFFF',
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                        }}
+                      >
+                        {item.name}
+                      </div>
+                      <div style={{ fontSize: '11.5px', color: 'rgba(242, 226, 196, 0.68)' }}>
+                        Qty: {item.qty || 1}
+                      </div>
+                    </div>
+                    <div
+                      style={{
+                        fontSize: '14px',
+                        fontWeight: 700,
+                        color: 'var(--color-saffron-gold)',
+                        flexShrink: 0,
+                      }}
+                    >
+                      ₹ {(item.unitPrice || item.price || 0) * (item.qty || 1)}
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            <div
+              style={{
+                borderTop: '1px solid rgba(242, 226, 196, 0.14)',
+                paddingTop: '12px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '10px',
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span style={{ fontSize: '13px', color: 'rgba(242, 226, 196, 0.8)' }}>Total</span>
+                <span style={{ fontSize: '18px', fontWeight: 800, color: 'var(--color-saffron-gold)' }}>
+                  ₹ {grandTotal}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={() => {
+                  setCartDrawerOpen(false);
+                  navigate('/book');
+                }}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px',
+                  width: '100%',
+                  padding: '12px 16px',
+                  fontSize: '13.5px',
+                  fontWeight: 700,
+                }}
+              >
+                PROCEED TO BOOK ORDERS
+                <ArrowRight size={15} />
               </button>
             </div>
           </div>

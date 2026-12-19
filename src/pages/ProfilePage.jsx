@@ -1,21 +1,28 @@
 import React, { useState } from 'react';
-import { User, Phone, MapPin, CheckCircle2, Save } from 'lucide-react';
+import { User, Phone, CheckCircle2, UserPlus } from 'lucide-react';
 import { useOrder } from '../context/useOrder';
 import { upsertRegisteredCustomer } from '../context/useAdmin';
-import PollachiDeliveryMap from '../components/PollachiDeliveryMap';
 
 const ProfilePage = () => {
   const { customerForm, setCustomerForm } = useOrder();
+  const [name, setName] = useState(customerForm.name || '');
+  const [phone, setPhone] = useState(customerForm.phone || '');
   const [savedNotice, setSavedNotice] = useState(false);
 
-  const handleSave = (e) => {
+  const handleRegister = (e) => {
     e.preventDefault();
+    const updated = {
+      ...customerForm,
+      name: name.trim(),
+      phone: phone.trim(),
+    };
+    setCustomerForm(updated);
     try {
-      localStorage.setItem('alriz_registered_customer', JSON.stringify(customerForm));
+      localStorage.setItem('alriz_registered_customer', JSON.stringify(updated));
     } catch {
       // ignore storage errors
     }
-    upsertRegisteredCustomer(customerForm);
+    upsertRegisteredCustomer(updated);
     setSavedNotice(true);
     setTimeout(() => setSavedNotice(false), 2500);
   };
@@ -29,7 +36,7 @@ const ProfilePage = () => {
           position: 'relative',
           zIndex: 2,
           padding: '0px 5% 36px',
-          maxWidth: '720px',
+          maxWidth: '520px',
           margin: '0px auto',
         }}
       >
@@ -37,7 +44,7 @@ const ProfilePage = () => {
           <h1
             style={{
               fontFamily: 'var(--font-salmond)',
-              fontSize: 'clamp(28px, 5vw, 44px)',
+              fontSize: 'clamp(28px, 5vw, 42px)',
               lineHeight: 1.08,
               letterSpacing: '0.02em',
               color: '#F4F4F4',
@@ -45,15 +52,15 @@ const ProfilePage = () => {
               margin: '0 0 6px',
             }}
           >
-            Your <span style={{ color: 'var(--color-saffron-gold)' }}>Profile</span>
+            Customer <span style={{ color: 'var(--color-saffron-gold)' }}>Register</span>
           </h1>
           <p style={{ margin: 0, fontSize: '13.5px', color: 'rgba(242, 226, 196, 0.75)' }}>
-            Save your delivery details for faster Al-Riz Biriyani checkout
+            Register your name &amp; mobile number with Al-Riz Biriyani
           </p>
         </div>
 
         <form
-          onSubmit={handleSave}
+          onSubmit={handleRegister}
           style={{
             backgroundColor: 'rgba(10, 46, 28, 0.86)',
             border: '1px solid rgba(212, 175, 55, 0.22)',
@@ -78,9 +85,9 @@ const ProfilePage = () => {
             <input
               required
               type="text"
-              value={customerForm.name}
-              onChange={(e) => setCustomerForm((prev) => ({ ...prev, name: e.target.value }))}
-              placeholder="Full Name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Your Name"
               style={{
                 width: '100%',
                 boxSizing: 'border-box',
@@ -108,9 +115,9 @@ const ProfilePage = () => {
             <input
               required
               type="tel"
-              value={customerForm.phone}
-              onChange={(e) => setCustomerForm((prev) => ({ ...prev, phone: e.target.value }))}
-              placeholder="WhatsApp Number"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder="Mobile Number"
               style={{
                 width: '100%',
                 boxSizing: 'border-box',
@@ -123,41 +130,6 @@ const ProfilePage = () => {
               }}
             />
           </div>
-
-          <div style={{ position: 'relative' }}>
-            <MapPin
-              size={15}
-              style={{
-                position: 'absolute',
-                left: '14px',
-                top: '14px',
-                color: 'var(--color-saffron-gold)',
-              }}
-            />
-            <textarea
-              required
-              rows={2}
-              value={customerForm.address || ''}
-              onChange={(e) => setCustomerForm((prev) => ({ ...prev, address: e.target.value }))}
-              placeholder="Delivery Address (Pollachi Town)"
-              style={{
-                width: '100%',
-                boxSizing: 'border-box',
-                padding: '12px 14px 12px 40px',
-                borderRadius: '12px',
-                border: '1px solid rgba(242, 226, 196, 0.18)',
-                backgroundColor: 'rgba(4, 18, 10, 0.65)',
-                color: '#FFFFFF',
-                fontSize: '14px',
-                resize: 'vertical',
-              }}
-            />
-          </div>
-
-          <PollachiDeliveryMap
-            customerForm={customerForm}
-            setCustomerForm={setCustomerForm}
-          />
 
           {savedNotice && (
             <div
@@ -174,7 +146,7 @@ const ProfilePage = () => {
               }}
             >
               <CheckCircle2 size={16} />
-              Profile saved successfully!
+              Registered &amp; saved successfully!
             </div>
           )}
 
@@ -192,8 +164,8 @@ const ProfilePage = () => {
               fontWeight: 700,
             }}
           >
-            <Save size={16} />
-            SAVE PROFILE
+            <UserPlus size={16} />
+            REGISTER PROFILE
           </button>
         </form>
       </section>
