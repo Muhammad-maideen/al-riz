@@ -321,7 +321,10 @@ const AdminOrders = () => {
                     : parseItemsSummary(activeOrder.itemsSummary);
 
                 return (
-                  <div className="admin-table-wrap">
+                  <div
+                    className="admin-table-wrap"
+                    style={{ maxHeight: '240px', overflowY: 'auto' }}
+                  >
                     <table className="admin-table">
                       <thead>
                         <tr>
