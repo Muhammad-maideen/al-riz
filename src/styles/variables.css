@@ -1,0 +1,81 @@
+:root {
+  /* Exact Al-Riz Logo Color Palette */
+  --color-logo-light-gold: #F2D272;
+  --color-logo-gold: #F2A81D;
+  --color-logo-cream: #F2E2C4;
+  --color-logo-terracotta: #BF2806;
+  --color-logo-mahogany: #591303;
+
+  /* Semantic Theme Tokens Derived from Logo Palette */
+  --color-saffron-gold: var(--color-logo-gold);
+  /* #F2A81D */
+  --color-turmeric-glow: var(--color-logo-light-gold);
+  /* #F2D272 */
+  --color-dum-maroon: #0D2818;
+  /* Banana Leaf Green Main Background (Swatch rgb(19, 59, 36)) */
+  --color-spiced-terracotta: var(--color-logo-terracotta);
+  /* #BF2806 */
+  --color-dark-clove: #081C10;
+  /* Deep Leaf Green Card Surface */
+  --color-charred-clove: #04120A;
+  /* Deepest Leaf Green Footer & Contrast Surface */
+  --color-masala-brown: #133B24;
+  /* Banana Leaf Midtone Green */
+  --color-kashmiri-chili: var(--color-logo-terracotta);
+  /* #BF2806 */
+  --color-muted-cream: var(--color-logo-cream);
+  /* #F2E2C4 */
+
+  /* Compatibility Aliases */
+  --color-tiger-gold: var(--color-saffron-gold);
+  --color-ember-rust: var(--color-dum-maroon);
+  --color-saffron-glow: var(--color-spiced-terracotta);
+  --color-dark-spice: var(--color-dark-clove);
+  --color-cardamom-brown: var(--color-masala-brown);
+  --color-chili-red: var(--color-kashmiri-chili);
+
+  /* Surface & Border Tokens */
+  --color-surface-glass: rgba(8, 28, 16, 0.82);
+  --color-deep-glass: rgba(4, 18, 10, 0.94);
+  --color-gold-border: rgba(242, 168, 29, 0.32);
+  --color-gold-glow: rgba(242, 210, 114, 0.14);
+  --bg-glow-primary: rgba(34, 139, 75, 0.28);
+  --bg-glow-watermark: rgba(34, 139, 75, 0.18);
+  --customizer-bg: #071A0E;
+
+  /* Typography — Font Families */
+  --font-salmond: 'Antonio', sans-serif;
+  --font-graphikx: 'Poppins', sans-serif;
+  --font-display-serif: var(--font-salmond);
+
+  /* Typography — Scale */
+  --text-caption: 11px;
+  --leading-caption: 1.2;
+  --tracking-caption: 0.02em;
+
+  --text-subheading: 18px;
+  --leading-subheading: 1.2;
+  --tracking-subheading: 0.01em;
+
+  --text-heading-sm: 29px;
+  --leading-heading-sm: 1.1;
+  --tracking-heading-sm: -0.005em;
+
+  --text-heading: 65px;
+  --leading-heading: 0.95;
+  --tracking-heading: -0.01em;
+
+  --text-heading-lg: 101px;
+  --leading-heading-lg: 0.9;
+  --tracking-heading-lg: -0.016em;
+
+  --text-display: clamp(100px, 15vw, 195px);
+  --leading-display: 0.8;
+  --tracking-display: -0.02em;
+
+  /* Border Radius */
+  --radius-cards: 6px;
+  --radius-badges: 9999px;
+  --radius-inputs: 9999px;
+  --radius-buttons: 9999px;
+}
