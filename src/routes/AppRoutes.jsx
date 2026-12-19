@@ -24,6 +24,7 @@ const ProfilePage = lazyWithRetry(() => import('../pages/ProfilePage'));
 const About = lazyWithRetry(() => import('../pages/About'));
 const Contact = lazyWithRetry(() => import('../pages/Contact'));
 const AdminDashboard = lazyWithRetry(() => import('../pages/admin/AdminDashboard'));
+const AdminOrders = lazyWithRetry(() => import('../pages/admin/AdminOrders'));
 const AdminCategories = lazyWithRetry(() => import('../pages/admin/AdminCategories'));
 const AdminDishes = lazyWithRetry(() => import('../pages/admin/AdminDishes'));
 const AdminCombos = lazyWithRetry(() => import('../pages/admin/AdminCombos'));
@@ -38,6 +39,7 @@ const AppRoutes = () => {
       <Routes>
       <Route path="/admin" element={<DashboardLayout />}>
         <Route index element={<AdminDashboard />} />
+        <Route path="orders" element={<AdminOrders />} />
         <Route path="categories" element={<AdminCategories />} />
         <Route path="dishes" element={<AdminDishes />} />
         <Route path="combos" element={<AdminCombos />} />

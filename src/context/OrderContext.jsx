@@ -60,7 +60,7 @@ const loadSavedCustomerForm = () => {
 export const OrderProvider = ({ children }) => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const { settings } = useAdmin();
+  const { settings, syncStorefrontOrders } = useAdmin();
   const [cart, setCart] = useState(loadSavedCart);
 
   useEffect(() => {
@@ -273,6 +273,14 @@ export const OrderProvider = ({ children }) => {
       const adminOrderRecord = {
         orderNumber,
         customer: registeredCustomer,
+        items: cart.map((line) => ({
+          id: line.item?.id,
+          name: line.item?.name || 'Dish',
+          qty: line.qty,
+          unitPrice: line.unitPrice,
+          customization: line.customization || null,
+          image: line.item?.image || null,
+        })),
         itemsSummary,
         totalItems,
         grandTotal,
@@ -282,6 +290,9 @@ export const OrderProvider = ({ children }) => {
       localStorage.setItem(key, JSON.stringify([adminOrderRecord, ...existing].slice(0, 50)));
       localStorage.setItem(REGISTERED_CUSTOMER_KEY, JSON.stringify(registeredCustomer));
       upsertRegisteredCustomer(registeredCustomer);
+      if (typeof syncStorefrontOrders === 'function') {
+        syncStorefrontOrders();
+      }
     } catch {
       // ignore storage errors
     }

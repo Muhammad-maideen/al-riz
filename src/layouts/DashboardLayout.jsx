@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { NavLink, Link, Outlet, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard,
+  ClipboardList,
   Layers,
   UtensilsCrossed,
   Boxes,
@@ -25,6 +26,7 @@ const ADMIN_AUTH_KEY = 'alriz_admin_auth';
 
 const PAGE_META = {
   '/admin': { title: 'Dashboard', subtitle: 'Overview of kitchen orders, revenue & menu activity' },
+  '/admin/orders': { title: 'Orders', subtitle: 'View customer orders, menu items & update status' },
   '/admin/categories': { title: 'Categories', subtitle: 'Organize menu sections & display order' },
   '/admin/dishes': { title: 'Dish', subtitle: 'Manage dishes, pricing, photos & stock status' },
   '/admin/combos': { title: 'Combo', subtitle: 'Bundle biryani, parotta, 65 & phirni meal deals' },
@@ -191,6 +193,7 @@ const DashboardLayout = () => {
 
   const navItems = [
     { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
+    { to: '/admin/orders', label: 'Orders', icon: ClipboardList, count: counts.orders },
     { to: '/admin/categories', label: 'Categories', icon: Layers, count: counts.categories },
     { to: '/admin/dishes', label: 'Dish', icon: UtensilsCrossed, count: counts.dishes },
     { to: '/admin/combos', label: 'Combo', icon: Boxes, count: counts.combos },
