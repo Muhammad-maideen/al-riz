@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { animate } from 'framer-motion';
-import { Search, ShoppingBag } from 'lucide-react';
+import { User, ShoppingBag } from 'lucide-react';
 import { useOrder } from '../context/useOrder';
 
 /* Crisp solid restaurant-related icons */
@@ -314,10 +314,10 @@ const Navbar = () => {
           <button
             type="button"
             className="mobile-top-icon-btn"
-            onClick={() => navigate('/menu')}
-            aria-label="Search menu"
+            onClick={() => navigate('/book')}
+            aria-label="Profile"
           >
-            <Search size={19} strokeWidth={2.2} />
+            <User size={20} strokeWidth={2.2} />
           </button>
 
           <button

@@ -512,17 +512,17 @@ body {
 
   .mobile-top-icon-btn {
     position: relative;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 1px solid rgba(242, 226, 196, 0.18);
-    background: rgba(19, 59, 36, 0.55);
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: transparent;
     color: var(--color-logo-cream);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: transform 0.2s ease, background-color 0.2s ease;
+    padding: 0;
+    transition: transform 0.2s ease, opacity 0.2s ease;
   }
 
   .mobile-top-icon-btn:active {
