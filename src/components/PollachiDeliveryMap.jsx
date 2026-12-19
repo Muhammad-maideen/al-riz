@@ -66,6 +66,8 @@ const PollachiDeliveryMap = ({ customerForm, setCustomerForm, compact = false })
   return (
     <div
       style={{
+        width: '100%',
+        boxSizing: 'border-box',
         backgroundColor: compact ? 'rgba(4, 18, 10, 0.72)' : 'rgba(4, 18, 10, 0.68)',
         borderRadius: compact ? '18px' : '14px',
         padding: '14px',
@@ -167,6 +169,7 @@ const PollachiDeliveryMap = ({ customerForm, setCustomerForm, compact = false })
 
       <div
         style={{
+          width: '100%',
           borderRadius: compact ? '14px' : '12px',
           overflow: 'hidden',
           height: compact ? '160px' : '180px',
@@ -178,7 +181,7 @@ const PollachiDeliveryMap = ({ customerForm, setCustomerForm, compact = false })
           src={buildGoogleMapsEmbedUrl(activeLat, activeLng)}
           width="100%"
           height="100%"
-          style={{ border: 0, display: 'block' }}
+          style={{ border: 0, display: 'block', width: '100%', height: '100%' }}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
         />
