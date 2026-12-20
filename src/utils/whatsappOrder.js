@@ -96,3 +96,60 @@ export const buildWhatsAppOrderUrl = (order, targetPhone = OWNER_DEFAULT_WHATSAP
   const message = formatWhatsAppOrderMessage(order);
   return `https://wa.me/${normalizedTarget}?text=${encodeURIComponent(message)}`;
 };
+
+export const XOFT_INSTANCE_ID = '7100845581';
+export const XOFT_API_TOKEN = '3eaf995e1140760d4299927802727825c0f9b421d465aadf';
+export const XOFT_OWNER_CHAT_ID = '6379074068';
+const XOFT_BASE_URL = `https://xoftapi.lajix.com/api/v1/instance/${XOFT_INSTANCE_ID}`;
+
+export const formatChatId = (rawPhone, fallback = XOFT_OWNER_CHAT_ID) => {
+  const digits = String(rawPhone || '').replace(/\D/g, '');
+  if (!digits) return fallback;
+  if (digits.length === 12 && digits.startsWith('91')) return digits.slice(2);
+  if (digits.length === 11 && digits.startsWith('0')) return digits.slice(1);
+  return digits;
+};
+
+export const formatDishAndQuantityMessage = (items = []) => {
+  const lines = ['🍽️ New Order'];
+  (items || []).forEach((line, index) => {
+    const name = line?.item?.name || line?.name || 'Dish';
+    const qty = line?.qty || 1;
+    lines.push(`${index + 1}. ${name} × ${qty}`);
+  });
+  return lines.join('\n');
+};
+
+export const sendWhatsAppMessage = async (chatId, message) => {
+  const target = formatChatId(chatId, XOFT_OWNER_CHAT_ID);
+  const response = await fetch(`${XOFT_BASE_URL}/sendMessage/${XOFT_API_TOKEN}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      chatId: target,
+      message,
+    }),
+  });
+  if (!response.ok) {
+    throw new Error(`WhatsApp sendMessage failed: ${response.status}`);
+  }
+  return response.json().catch(() => ({}));
+};
+
+export const sendWhatsAppFileByUrl = async (chatId, urlFile, fileName, caption) => {
+  const target = formatChatId(chatId, XOFT_OWNER_CHAT_ID);
+  const response = await fetch(`${XOFT_BASE_URL}/sendFileByUrl/${XOFT_API_TOKEN}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      chatId: target,
+      urlFile,
+      fileName,
+      caption,
+    }),
+  });
+  if (!response.ok) {
+    throw new Error(`WhatsApp sendFileByUrl failed: ${response.status}`);
+  }
+  return response.json().catch(() => ({}));
+};

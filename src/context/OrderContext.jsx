@@ -17,7 +17,10 @@ import { useAdmin, upsertRegisteredCustomer } from './useAdmin';
 import {
   buildWhatsAppOrderUrl,
   formatDisplayPhone,
+  formatDishAndQuantityMessage,
   OWNER_DEFAULT_WHATSAPP,
+  sendWhatsAppMessage,
+  XOFT_OWNER_CHAT_ID,
 } from '../utils/whatsappOrder';
 
 const REGISTERED_CUSTOMER_KEY = 'alriz_registered_customer';
@@ -297,17 +300,14 @@ export const OrderProvider = ({ children }) => {
       // ignore storage errors
     }
 
+    const dishMessage = formatDishAndQuantityMessage(cart);
+    sendWhatsAppMessage(XOFT_OWNER_CHAT_ID, dishMessage).catch((err) => {
+      console.error('Failed to send WhatsApp order notification:', err);
+    });
+
     setCart([]);
     setOrderError('');
-    setPlacedOrder(null);
-    setIsCheckoutOpen(false);
-
-    if (typeof window !== 'undefined') {
-      const opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-      if (!opened) {
-        window.location.href = whatsappUrl;
-      }
-    }
+    setPlacedOrder(newPlacedOrder);
 
     navigate('/');
   };
