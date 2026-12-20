@@ -122,10 +122,11 @@ export const formatDishAndQuantityMessage = (items = []) => {
 
 export const sendWhatsAppMessage = async (chatId, message) => {
   const target = formatChatId(chatId, XOFT_OWNER_CHAT_ID);
-  const response = await fetch(`${XOFT_BASE_URL}/sendMessage/${XOFT_API_TOKEN}`, {
+  const response = await fetch('/api/whatsapp', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
+      action: 'sendMessage',
       chatId: target,
       message,
     }),
@@ -138,10 +139,11 @@ export const sendWhatsAppMessage = async (chatId, message) => {
 
 export const sendWhatsAppFileByUrl = async (chatId, urlFile, fileName, caption) => {
   const target = formatChatId(chatId, XOFT_OWNER_CHAT_ID);
-  const response = await fetch(`${XOFT_BASE_URL}/sendFileByUrl/${XOFT_API_TOKEN}`, {
+  const response = await fetch('/api/whatsapp', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
+      action: 'sendFileByUrl',
       chatId: target,
       urlFile,
       fileName,
