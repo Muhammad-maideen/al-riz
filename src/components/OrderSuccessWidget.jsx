@@ -211,41 +211,12 @@ const OrderSuccessWidget = ({ placedOrder, onStartNewOrder }) => {
           lineHeight: 1.5,
         }}
       >
-        WhatsApp opens with your prefilled order for{' '}
+        Your order has been sent directly to{' '}
         <strong style={{ color: 'var(--color-saffron-gold)' }}>
           {placedOrder.whatsappDisplayPhone || '+91 63790 74068'}
-        </strong>
-        . Click Send in WhatsApp to confirm.
+        </strong>{' '}
+        on WhatsApp.
       </div>
-
-      {placedOrder.whatsappUrl && (
-        <a
-          href={placedOrder.whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '8px',
-            width: '100%',
-            padding: '13px 20px',
-            borderRadius: '9999px',
-            backgroundColor: '#25D366',
-            color: '#04120A',
-            fontSize: '13px',
-            fontWeight: '700',
-            letterSpacing: '0.06em',
-            textDecoration: 'none',
-            textTransform: 'uppercase',
-            marginBottom: '10px',
-            boxSizing: 'border-box',
-          }}
-        >
-          <MessageCircle size={17} strokeWidth={2.4} />
-          SEND ORDER ON WHATSAPP
-        </a>
-      )}
 
       <button
         type="button"
@@ -257,8 +228,6 @@ const OrderSuccessWidget = ({ placedOrder, onStartNewOrder }) => {
           borderRadius: '9999px',
           fontSize: '13px',
           letterSpacing: '0.1em',
-          backgroundColor: placedOrder.whatsappUrl ? 'rgba(242, 168, 29, 0.14)' : undefined,
-          color: placedOrder.whatsappUrl ? 'var(--color-saffron-gold)' : undefined,
         }}
       >
         BACK TO HOME
