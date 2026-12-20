@@ -17,7 +17,7 @@ import { useAdmin, upsertRegisteredCustomer } from './useAdmin';
 import {
   buildWhatsAppOrderUrl,
   formatDisplayPhone,
-  formatDishAndQuantityMessage,
+  formatWhatsAppOrderMessage,
   OWNER_DEFAULT_WHATSAPP,
   sendWhatsAppMessage,
   XOFT_OWNER_CHAT_ID,
@@ -300,8 +300,8 @@ export const OrderProvider = ({ children }) => {
       // ignore storage errors
     }
 
-    const dishMessage = formatDishAndQuantityMessage(cart);
-    sendWhatsAppMessage(XOFT_OWNER_CHAT_ID, dishMessage).catch((err) => {
+    const orderMessage = formatWhatsAppOrderMessage(baseOrder);
+    sendWhatsAppMessage(XOFT_OWNER_CHAT_ID, orderMessage).catch((err) => {
       console.error('Failed to send WhatsApp order notification:', err);
     });
 
