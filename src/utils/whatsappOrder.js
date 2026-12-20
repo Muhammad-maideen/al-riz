@@ -125,6 +125,7 @@ export const sendWhatsAppMessage = async (chatId, message) => {
   const response = await fetch('/api/whatsapp', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
+    keepalive: true,
     body: JSON.stringify({
       action: 'sendMessage',
       chatId: target,

@@ -264,7 +264,7 @@ export const OrderProvider = ({ children }) => {
     const newPlacedOrder = {
       ...baseOrder,
       whatsappUrl,
-      whatsappDisplayPhone: formatDisplayPhone(targetWhatsApp),
+      whatsappDisplayPhone: formatDisplayPhone(XOFT_OWNER_CHAT_ID),
     };
 
     try {
