@@ -301,7 +301,7 @@ export const OrderProvider = ({ children }) => {
     }
 
     const orderMessage = formatWhatsAppOrderMessage(baseOrder);
-    sendWhatsAppMessage(XOFT_OWNER_CHAT_ID, orderMessage).catch((err) => {
+    sendWhatsAppMessage(registeredCustomer.phone, orderMessage).catch((err) => {
       console.error('Failed to send WhatsApp order notification:', err);
     });
 
