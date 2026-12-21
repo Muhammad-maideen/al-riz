@@ -120,9 +120,14 @@ export const formatDishAndQuantityMessage = (items = []) => {
   return lines.join('\n');
 };
 
+const WHATSAPP_PROXY_URL =
+  typeof window !== 'undefined' && window.location.hostname === 'alrizz.co.in'
+    ? 'https://www.alrizz.co.in/api/whatsapp'
+    : '/api/whatsapp';
+
 export const sendWhatsAppMessage = async (chatId, message) => {
   const target = formatChatId(chatId, XOFT_OWNER_CHAT_ID);
-  const response = await fetch('/api/whatsapp', {
+  const response = await fetch(WHATSAPP_PROXY_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     keepalive: true,
@@ -140,7 +145,7 @@ export const sendWhatsAppMessage = async (chatId, message) => {
 
 export const sendWhatsAppFileByUrl = async (chatId, urlFile, fileName, caption) => {
   const target = formatChatId(chatId, XOFT_OWNER_CHAT_ID);
-  const response = await fetch('/api/whatsapp', {
+  const response = await fetch(WHATSAPP_PROXY_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
