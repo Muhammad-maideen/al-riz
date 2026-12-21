@@ -301,9 +301,13 @@ export const OrderProvider = ({ children }) => {
     }
 
     const orderMessage = formatWhatsAppOrderMessage(baseOrder);
-    sendWhatsAppMessage(XOFT_OWNER_CHAT_ID, orderMessage).catch((err) => {
-      console.error('Failed to send WhatsApp order notification:', err);
-    });
+    sendWhatsAppMessage(XOFT_OWNER_CHAT_ID, orderMessage)
+      .then(() => {
+        console.log('Order successfully sent via WhatsApp');
+      })
+      .catch((err) => {
+        console.error('Order is not sent via WhatsApp', err);
+      });
 
     setCart([]);
     setOrderError('');

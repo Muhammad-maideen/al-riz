@@ -20,6 +20,7 @@ export const formatDisplayPhone = (rawPhone) => {
 };
 
 export const formatWhatsAppOrderMessage = ({
+  orderNumber,
   customer,
   items,
   grandTotal,
@@ -50,6 +51,7 @@ export const formatWhatsAppOrderMessage = ({
 
   const lines = [
     '🍽️ NEW FOOD ORDER',
+    ...(orderNumber ? [`🆔 Order ID: ${orderNumber}`] : []),
     '',
     '📋 Customer Details:',
     `Name: ${customer?.name || ''}`,
