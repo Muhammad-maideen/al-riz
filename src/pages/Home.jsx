@@ -186,12 +186,11 @@ const CARBON_EMBERS = [
   { id: 'c8', left: '64%', bottom: '24%', size: 5, dur: 3.5, delay: 1.7, drift: -14 },
 ];
 
-const MobileOwlCarousel = ({ items, renderItem, autoPlay = false, labelPrefix = 'slide' }) => {
+const MobileOwlCarousel = ({ items, renderItem, autoPlay = false, labelPrefix = 'slide', visibleCount = 2 }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const dragStartX = useRef(null);
 
-  const visibleCount = 2;
   const maxIndex = Math.max(0, items.length - visibleCount);
   const safeIndex = Math.min(activeIndex, maxIndex);
 
@@ -485,32 +484,36 @@ const MobileAppHero = () => {
         </div>
       )}
 
-      {/* 3-Slide Promo Banner Carousel */}
+      {/* 3-Slide Gold Offer Banner Carousel (1 per screen) */}
       <div style={{ marginBottom: '16px' }}>
         <MobileOwlCarousel
           autoPlay
+          visibleCount={1}
           labelPrefix="promo"
           items={[
             {
-              title: 'Alriz Dum Biryani',
-              subtitle: 'Newly Opening • Pollachi',
+              badge: 'SPECIAL OFFER',
+              title: 'Buy 2 Biryani, Get 1 Free!',
+              subtitle: 'Alriz Dum Biryani • Limited Time',
               cta: 'Order Now',
+              img: '/biryani-hero.jpg',
               to: '/menu',
-              bg: 'linear-gradient(135deg, #0D2D1B 0%, #17462B 100%)',
             },
             {
-              title: 'Fresh Dum Batches',
-              subtitle: '11:00 AM & 7:00 PM Daily',
+              badge: 'EVENING COMBO',
+              title: 'Parotta & Gravy Combo',
+              subtitle: 'Fresh Tawa Parotta + Chicken Gravy',
               cta: 'View Menu',
+              img: '/chicken-kothu-parotta.jpg',
               to: '/menu',
-              bg: 'linear-gradient(135deg, #1E1308 0%, #3A2510 100%)',
             },
             {
-              title: 'Free Delivery around 5 km',
-              subtitle: 'Hot & Fresh to Your Doorstep',
+              badge: 'FREE DELIVERY',
+              title: 'Free Delivery Around 5 km',
+              subtitle: 'Hot & Crispy Chicken 65 & More',
               cta: 'Explore',
+              img: '/chicken-65.jpg',
               to: '/menu',
-              bg: 'linear-gradient(135deg, #0B2516 0%, #143E27 100%)',
             },
           ]}
           renderItem={(slide) => (
@@ -521,35 +524,64 @@ const MobileAppHero = () => {
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 gap: '12px',
-                padding: '16px 18px',
+                padding: '14px 16px',
                 borderRadius: '18px',
-                background: slide.bg,
-                border: '1px solid rgba(212, 168, 83, 0.35)',
+                background: 'linear-gradient(135deg, #1F1504 0%, #3E2A09 55%, #6A4912 100%)',
+                border: '1.5px solid var(--color-saffron-gold)',
                 textDecoration: 'none',
-                boxShadow: '0 10px 24px rgba(0, 0, 0, 0.28)',
+                boxShadow: '0 10px 24px rgba(212, 168, 83, 0.22)',
+                overflow: 'hidden',
               }}
             >
-              <div>
-                <div style={{ fontSize: '11px', fontWeight: '700', color: 'var(--color-saffron-gold)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '4px' }}>
-                  {slide.subtitle}
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div
+                  style={{
+                    display: 'inline-block',
+                    padding: '3px 8px',
+                    borderRadius: '9999px',
+                    backgroundColor: 'var(--color-saffron-gold)',
+                    color: '#061B0F',
+                    fontSize: '10px',
+                    fontWeight: '800',
+                    letterSpacing: '0.08em',
+                    marginBottom: '6px',
+                  }}
+                >
+                  {slide.badge}
                 </div>
-                <div style={{ fontSize: '18px', fontWeight: '800', color: '#FFFFFF', lineHeight: 1.2 }}>
+                <div style={{ fontSize: '16px', fontWeight: '800', color: '#FFFFFF', lineHeight: 1.2, marginBottom: '4px' }}>
                   {slide.title}
                 </div>
+                <div style={{ fontSize: '11.5px', color: 'var(--color-saffron-gold)', fontWeight: '600', marginBottom: '10px' }}>
+                  {slide.subtitle}
+                </div>
+                <span
+                  style={{
+                    display: 'inline-block',
+                    padding: '6px 12px',
+                    borderRadius: '9999px',
+                    backgroundColor: 'rgba(212, 168, 83, 0.18)',
+                    border: '1px solid var(--color-saffron-gold)',
+                    color: 'var(--color-saffron-gold)',
+                    fontSize: '11.5px',
+                    fontWeight: '700',
+                  }}
+                >
+                  {slide.cta} →
+                </span>
               </div>
-              <span
+              <img
+                src={slide.img}
+                alt={slide.title}
                 style={{
-                  padding: '8px 14px',
-                  borderRadius: '9999px',
-                  backgroundColor: 'var(--color-saffron-gold)',
-                  color: '#061B0F',
-                  fontSize: '12px',
-                  fontWeight: '800',
-                  whiteSpace: 'nowrap',
+                  width: '96px',
+                  height: '96px',
+                  objectFit: 'cover',
+                  borderRadius: '14px',
+                  border: '1.5px solid rgba(212, 168, 83, 0.65)',
+                  flexShrink: 0,
                 }}
-              >
-                {slide.cta}
-              </span>
+              />
             </Link>
           )}
         />
