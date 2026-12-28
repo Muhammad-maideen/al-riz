@@ -61,7 +61,7 @@ const PollachiDeliveryMap = ({ customerForm, setCustomerForm, compact = false })
 
         setCustomerForm((prev) => ({
           ...prev,
-          address: prev.address?.trim() ? prev.address : locationName,
+          address: locationName,
           location: {
             areaId: 'gps',
             areaLabel: locationName,
@@ -168,21 +168,6 @@ const PollachiDeliveryMap = ({ customerForm, setCustomerForm, compact = false })
           Open Maps <ExternalLink size={12} />
         </a>
       </div>
-
-      {selectedLocation?.areaLabel && (
-        <div
-          style={{
-            fontSize: '12px',
-            color: 'var(--color-saffron-gold)',
-            fontWeight: '600',
-            backgroundColor: 'rgba(212, 168, 83, 0.1)',
-            padding: '6px 10px',
-            borderRadius: '8px',
-          }}
-        >
-          📍 {selectedLocation.areaLabel}
-        </div>
-      )}
 
       {geoError && (
         <div style={{ fontSize: '11.5px', color: '#fca5a5', lineHeight: 1.4 }}>
