@@ -520,66 +520,27 @@ const MobileAppHero = () => {
             <Link
               to={slide.to}
               style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '12px',
-                padding: '14px 16px',
+                display: 'block',
+                width: '100%',
+                maxWidth: '330px',
+                height: '150px',
+                margin: '0 auto',
                 borderRadius: '18px',
-                background: 'linear-gradient(135deg, #1F1504 0%, #3E2A09 55%, #6A4912 100%)',
                 border: '1.5px solid var(--color-saffron-gold)',
-                textDecoration: 'none',
-                boxShadow: '0 10px 24px rgba(212, 168, 83, 0.22)',
                 overflow: 'hidden',
+                boxShadow: '0 10px 24px rgba(212, 168, 83, 0.22)',
+                position: 'relative',
               }}
             >
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div
-                  style={{
-                    display: 'inline-block',
-                    padding: '3px 8px',
-                    borderRadius: '9999px',
-                    backgroundColor: 'var(--color-saffron-gold)',
-                    color: '#061B0F',
-                    fontSize: '10px',
-                    fontWeight: '800',
-                    letterSpacing: '0.08em',
-                    marginBottom: '6px',
-                  }}
-                >
-                  {slide.badge}
-                </div>
-                <div style={{ fontSize: '16px', fontWeight: '800', color: '#FFFFFF', lineHeight: 1.2, marginBottom: '4px' }}>
-                  {slide.title}
-                </div>
-                <div style={{ fontSize: '11.5px', color: 'var(--color-saffron-gold)', fontWeight: '600', marginBottom: '10px' }}>
-                  {slide.subtitle}
-                </div>
-                <span
-                  style={{
-                    display: 'inline-block',
-                    padding: '6px 12px',
-                    borderRadius: '9999px',
-                    backgroundColor: 'rgba(212, 168, 83, 0.18)',
-                    border: '1px solid var(--color-saffron-gold)',
-                    color: 'var(--color-saffron-gold)',
-                    fontSize: '11.5px',
-                    fontWeight: '700',
-                  }}
-                >
-                  {slide.cta} →
-                </span>
-              </div>
               <img
-                src={slide.img}
+                src="/hero-banner-alriz.jpg"
                 alt={slide.title}
                 style={{
-                  width: '96px',
-                  height: '96px',
+                  width: '100%',
+                  height: '100%',
                   objectFit: 'cover',
-                  borderRadius: '14px',
-                  border: '1.5px solid rgba(212, 168, 83, 0.65)',
-                  flexShrink: 0,
+                  objectPosition: 'center',
+                  display: 'block',
                 }}
               />
             </Link>
