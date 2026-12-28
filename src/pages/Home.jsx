@@ -485,6 +485,76 @@ const MobileAppHero = () => {
         </div>
       )}
 
+      {/* 3-Slide Promo Banner Carousel */}
+      <div style={{ marginBottom: '16px' }}>
+        <MobileOwlCarousel
+          autoPlay
+          labelPrefix="promo"
+          items={[
+            {
+              title: 'Alriz Dum Biryani',
+              subtitle: 'Newly Opening • Pollachi',
+              cta: 'Order Now',
+              to: '/menu',
+              bg: 'linear-gradient(135deg, #0D2D1B 0%, #17462B 100%)',
+            },
+            {
+              title: 'Fresh Dum Batches',
+              subtitle: '11:00 AM & 7:00 PM Daily',
+              cta: 'View Menu',
+              to: '/menu',
+              bg: 'linear-gradient(135deg, #1E1308 0%, #3A2510 100%)',
+            },
+            {
+              title: 'Free Delivery around 5 km',
+              subtitle: 'Hot & Fresh to Your Doorstep',
+              cta: 'Explore',
+              to: '/menu',
+              bg: 'linear-gradient(135deg, #0B2516 0%, #143E27 100%)',
+            },
+          ]}
+          renderItem={(slide) => (
+            <Link
+              to={slide.to}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '12px',
+                padding: '16px 18px',
+                borderRadius: '18px',
+                background: slide.bg,
+                border: '1px solid rgba(212, 168, 83, 0.35)',
+                textDecoration: 'none',
+                boxShadow: '0 10px 24px rgba(0, 0, 0, 0.28)',
+              }}
+            >
+              <div>
+                <div style={{ fontSize: '11px', fontWeight: '700', color: 'var(--color-saffron-gold)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '4px' }}>
+                  {slide.subtitle}
+                </div>
+                <div style={{ fontSize: '18px', fontWeight: '800', color: '#FFFFFF', lineHeight: 1.2 }}>
+                  {slide.title}
+                </div>
+              </div>
+              <span
+                style={{
+                  padding: '8px 14px',
+                  borderRadius: '9999px',
+                  backgroundColor: 'var(--color-saffron-gold)',
+                  color: '#061B0F',
+                  fontSize: '12px',
+                  fontWeight: '800',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {slide.cta}
+              </span>
+            </Link>
+          )}
+        />
+      </div>
+
       {/* Horizontal Food Categories Bar */}
       <div className="mobile-app-categories" role="tablist" aria-label="Dish categories">
         {publicCategoryTabs.map((cat) => {
@@ -1404,11 +1474,11 @@ const Home = () => {
               className="home-story-copy"
             >
               <div className="text-eyebrow" style={{ color: 'var(--color-saffron-gold)', letterSpacing: '0.2em', fontSize: '12.5px', fontWeight: '700', marginBottom: '12px' }}>
-                NEWLY OPENING IN POLLACHI • AL-RIZ BIRIYANI
+                NEWLY OPENING • POLLACHI • AL-RIZ BIRIYANI
               </div>
 
               <h2 style={{ fontFamily: 'var(--font-salmond)', fontSize: 'clamp(38px, 4.5vw, 58px)', lineHeight: '1.14', letterSpacing: '0.01em', color: '#FFFFFF', marginBottom: '24px', fontWeight: '700' }}>
-                Pollachi&apos;s Newest Home for <span style={{ color: 'var(--color-saffron-gold)' }}>Dum Biryani.</span>
+                Alriz <span style={{ color: 'var(--color-saffron-gold)' }}>Dum Biryani.</span>
               </h2>
 
               <p style={{ fontFamily: 'var(--font-graphikx)', color: '#F2E8DF', fontSize: '16px', lineHeight: '1.8', marginBottom: '18px' }}>

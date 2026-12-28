@@ -158,7 +158,7 @@ function buildBottomNavPath(width, activeCenterX) {
 }
 
 const Navbar = () => {
-  const { cart, totalItems, grandTotal, customerForm, openCheckout } = useOrder();
+  const { cart, totalItems, grandTotal, customerForm } = useOrder();
   const navigate = useNavigate();
   const [profileDrawerOpen, setProfileDrawerOpen] = useState(false);
   const [cartDrawerOpen, setCartDrawerOpen] = useState(false);
@@ -211,7 +211,7 @@ const Navbar = () => {
           bm.addEventListener('levelchange', syncBattery);
           bm.addEventListener('chargingchange', syncBattery);
         })
-        .catch(() => {});
+        .catch(() => { });
     }
 
     return () => {
@@ -326,18 +326,6 @@ const Navbar = () => {
               <span className="mobile-top-avatar">{profileInitial}</span>
             ) : (
               <CircleUserRound size={21} strokeWidth={2} />
-            )}
-          </button>
-
-          <button
-            type="button"
-            className="mobile-top-icon-btn mobile-top-cart-btn"
-            onClick={() => setCartDrawerOpen(true)}
-            aria-label="Open cart"
-          >
-            <ShoppingBag size={19} strokeWidth={2.2} />
-            {totalItems > 0 && (
-              <span className="mobile-top-cart-badge">{totalItems}</span>
             )}
           </button>
         </div>
@@ -617,7 +605,7 @@ const Navbar = () => {
                 className="btn-primary"
                 onClick={() => {
                   setCartDrawerOpen(false);
-                  openCheckout();
+                  navigate('/book');
                 }}
                 style={{
                   display: 'inline-flex',
