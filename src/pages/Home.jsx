@@ -496,7 +496,7 @@ const MobileAppHero = () => {
               title: 'Buy 2 Biryani, Get 1 Free!',
               subtitle: 'Alriz Dum Biryani • Limited Time',
               cta: 'Order Now',
-              img: '/biryani-hero.jpg',
+              img: '/hero-banner-alriz.jpg',
               to: '/menu',
             },
             {
@@ -526,14 +526,13 @@ const MobileAppHero = () => {
                 height: '150px',
                 margin: '0 auto',
                 borderRadius: '18px',
-                border: '1.5px solid var(--color-saffron-gold)',
                 overflow: 'hidden',
-                boxShadow: '0 10px 24px rgba(212, 168, 83, 0.22)',
+                boxShadow: '0 10px 24px rgba(0, 0, 0, 0.28)',
                 position: 'relative',
               }}
             >
               <img
-                src="/hero-banner-alriz.jpg"
+                src={slide.img}
                 alt={slide.title}
                 style={{
                   width: '100%',
