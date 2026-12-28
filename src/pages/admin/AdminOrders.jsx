@@ -11,7 +11,6 @@ import {
 } from 'lucide-react';
 import { useAdmin } from '../../context/useAdmin';
 import { AdminModal, EmptyState } from '../../components/admin/AdminUI';
-import { sendWhatsAppFileByUrl, sendWhatsAppMessage } from '../../utils/whatsappOrder';
 
 const STATUS_BADGE_MAP = {
   Pending: 'admin-badge-gold',
@@ -56,26 +55,10 @@ const AdminOrders = () => {
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [notifyToast, setNotifyToast] = useState('');
 
-  const handleStatusChangeAndNotify = async (order, newStatus) => {
+  const handleStatusChangeAndNotify = (order, newStatus) => {
     updateOrderStatus(order.orderNumber, newStatus);
-    const customerPhone = order.customer?.phone;
-    if (!customerPhone) return;
-
-    const invoiceUrl = `${window.location.origin}/invoice-${order.orderNumber}.pdf`;
-    const fileName = `invoice-${order.orderNumber}.pdf`;
-    const caption = `Invoice for Order ${order.orderNumber} - Total: ${settings.currencySymbol} ${order.grandTotal}`;
-    const statusMsg = `📦 Order ${order.orderNumber} Status Update: ${newStatus}\nThank you for ordering with us!`;
-
-    try {
-      await sendWhatsAppFileByUrl(customerPhone, invoiceUrl, fileName, caption);
-      await sendWhatsAppMessage(customerPhone, statusMsg);
-      setNotifyToast(`Sent ${newStatus} status & PDF invoice to ${customerPhone}`);
-      setTimeout(() => setNotifyToast(''), 4000);
-    } catch (err) {
-      console.error('Failed to send WhatsApp status/invoice:', err);
-      setNotifyToast(`Status updated to ${newStatus} (WhatsApp notification failed)`);
-      setTimeout(() => setNotifyToast(''), 4000);
-    }
+    setNotifyToast(`Status updated to ${newStatus}`);
+    setTimeout(() => setNotifyToast(''), 4000);
   };
 
   const filteredOrders = useMemo(() => {

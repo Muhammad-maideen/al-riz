@@ -17,10 +17,7 @@ import { useAdmin, upsertRegisteredCustomer } from './useAdmin';
 import {
   buildWhatsAppOrderUrl,
   formatDisplayPhone,
-  formatWhatsAppOrderMessage,
   OWNER_DEFAULT_WHATSAPP,
-  sendWhatsAppMessage,
-  XOFT_OWNER_CHAT_ID,
 } from '../utils/whatsappOrder';
 
 const REGISTERED_CUSTOMER_KEY = 'alriz_registered_customer';
@@ -264,7 +261,7 @@ export const OrderProvider = ({ children }) => {
     const newPlacedOrder = {
       ...baseOrder,
       whatsappUrl,
-      whatsappDisplayPhone: formatDisplayPhone(XOFT_OWNER_CHAT_ID),
+      whatsappDisplayPhone: formatDisplayPhone(targetWhatsApp),
     };
 
     try {
@@ -300,14 +297,7 @@ export const OrderProvider = ({ children }) => {
       // ignore storage errors
     }
 
-    const orderMessage = formatWhatsAppOrderMessage(baseOrder);
-    sendWhatsAppMessage(XOFT_OWNER_CHAT_ID, orderMessage)
-      .then(() => {
-        console.log('Order successfully sent via WhatsApp');
-      })
-      .catch((err) => {
-        console.error('Order is not sent via WhatsApp', err);
-      });
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 
     setCart([]);
     setOrderError('');

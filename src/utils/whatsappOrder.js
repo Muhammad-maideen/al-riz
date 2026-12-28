@@ -1,6 +1,6 @@
 import { buildGoogleMapsPinUrl } from './pollachiDelivery.js';
 
-export const OWNER_DEFAULT_WHATSAPP = '919698226616';
+export const OWNER_DEFAULT_WHATSAPP = '916379074068';
 
 export const normalizeWhatsAppNumber = (rawPhone, fallback = OWNER_DEFAULT_WHATSAPP) => {
   const digits = String(rawPhone || '').replace(/\D/g, '');
@@ -97,69 +97,4 @@ export const buildWhatsAppOrderUrl = (order, targetPhone = OWNER_DEFAULT_WHATSAP
   const normalizedTarget = normalizeWhatsAppNumber(targetPhone);
   const message = formatWhatsAppOrderMessage(order);
   return `https://wa.me/${normalizedTarget}?text=${encodeURIComponent(message)}`;
-};
-
-export const XOFT_INSTANCE_ID = '7100845581';
-export const XOFT_API_TOKEN = '3eaf995e1140760d4299927802727825c0f9b421d465aadf';
-export const XOFT_OWNER_CHAT_ID = '919698226616';
-const XOFT_BASE_URL = `https://xoftapi.lajix.com/api/v1/instance/${XOFT_INSTANCE_ID}`;
-
-export const formatChatId = (rawPhone, fallback = XOFT_OWNER_CHAT_ID) => {
-  const digits = String(rawPhone || '').replace(/\D/g, '');
-  if (!digits) return fallback;
-  if (digits.length === 10) return `91${digits}`;
-  if (digits.length === 11 && digits.startsWith('0')) return `91${digits.slice(1)}`;
-  return digits;
-};
-
-export const formatDishAndQuantityMessage = (items = []) => {
-  const lines = ['🍽️ New Order'];
-  (items || []).forEach((line, index) => {
-    const name = line?.item?.name || line?.name || 'Dish';
-    const qty = line?.qty || 1;
-    lines.push(`${index + 1}. ${name} × ${qty}`);
-  });
-  return lines.join('\n');
-};
-
-const WHATSAPP_PROXY_URL =
-  typeof window !== 'undefined' && window.location.hostname === 'alrizz.co.in'
-    ? 'https://www.alrizz.co.in/api/whatsapp'
-    : '/api/whatsapp';
-
-export const sendWhatsAppMessage = async (chatId, message) => {
-  const target = formatChatId(chatId, XOFT_OWNER_CHAT_ID);
-  const response = await fetch(WHATSAPP_PROXY_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    keepalive: true,
-    body: JSON.stringify({
-      action: 'sendMessage',
-      chatId: target,
-      message,
-    }),
-  });
-  if (!response.ok) {
-    throw new Error(`WhatsApp sendMessage failed: ${response.status}`);
-  }
-  return response.json().catch(() => ({}));
-};
-
-export const sendWhatsAppFileByUrl = async (chatId, urlFile, fileName, caption) => {
-  const target = formatChatId(chatId, XOFT_OWNER_CHAT_ID);
-  const response = await fetch(WHATSAPP_PROXY_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      action: 'sendFileByUrl',
-      chatId: target,
-      urlFile,
-      fileName,
-      caption,
-    }),
-  });
-  if (!response.ok) {
-    throw new Error(`WhatsApp sendFileByUrl failed: ${response.status}`);
-  }
-  return response.json().catch(() => ({}));
 };
