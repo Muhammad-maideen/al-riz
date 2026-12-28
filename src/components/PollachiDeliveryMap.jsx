@@ -32,21 +32,39 @@ const PollachiDeliveryMap = ({ customerForm, setCustomerForm, compact = false })
     setGeoError('');
 
     navigator.geolocation.getCurrentPosition(
-      (position) => {
+      async (position) => {
         const lat = Number(position.coords.latitude.toFixed(5));
         const lng = Number(position.coords.longitude.toFixed(5));
         const { distanceKm, withinTownLimit } = evaluatePollachiDelivery(lat, lng);
 
+        let locationName = withinTownLimit ? 'Pollachi Town' : 'Outside Pollachi (5 km)';
+        try {
+          const res = await fetch(
+            `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`
+          );
+          if (res.ok) {
+            const data = await res.json();
+            const addr = data?.address || {};
+            const nameParts = [
+              addr.neighbourhood || addr.suburb || addr.road || addr.village,
+              addr.town || addr.city || addr.county,
+            ].filter(Boolean);
+            if (nameParts.length > 0) {
+              locationName = [...new Set(nameParts)].join(', ');
+            } else if (data?.name) {
+              locationName = data.name;
+            }
+          }
+        } catch {
+          // Fall back to default location name without exposing coordinates
+        }
+
         setCustomerForm((prev) => ({
           ...prev,
-          address: prev.address?.trim()
-            ? prev.address
-            : withinTownLimit
-              ? `Pollachi Town Limit (GPS: ${lat}, ${lng})`
-              : prev.address,
+          address: prev.address?.trim() ? prev.address : locationName,
           location: {
             areaId: 'gps',
-            areaLabel: withinTownLimit ? 'GPS Pin • Pollachi Town' : 'GPS Pin • Outside Limit',
+            areaLabel: locationName,
             lat,
             lng,
             distanceKm,
@@ -89,12 +107,12 @@ const PollachiDeliveryMap = ({ customerForm, setCustomerForm, compact = false })
         {isOutOfZone ? (
           <>
             <AlertTriangle size={14} />
-            Outside {POLLACHI_TOWN_RADIUS_KM} km Town Limit ({selectedLocation.distanceKm} km)
+            Free Delivery around {POLLACHI_TOWN_RADIUS_KM} km
           </>
         ) : (
           <>
             <CheckCircle2 size={14} />
-            FREE DELIVERY • {POLLACHI_TOWN_RADIUS_KM} km Town Limit
+            Free Delivery around {POLLACHI_TOWN_RADIUS_KM} km
           </>
         )}
       </div>
@@ -105,6 +123,7 @@ const PollachiDeliveryMap = ({ customerForm, setCustomerForm, compact = false })
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: '10px',
+          flexWrap: 'wrap',
         }}
       >
         <button
@@ -114,18 +133,19 @@ const PollachiDeliveryMap = ({ customerForm, setCustomerForm, compact = false })
           style={{
             display: 'inline-flex',
             alignItems: 'center',
-            gap: '6px',
-            background: 'none',
-            border: 'none',
-            padding: 0,
+            gap: '7px',
+            backgroundColor: 'rgba(212, 168, 83, 0.16)',
+            border: '1px solid rgba(212, 168, 83, 0.55)',
+            borderRadius: '9999px',
+            padding: '7px 14px',
             color: 'var(--color-saffron-gold)',
             fontSize: '12px',
-            fontWeight: '600',
+            fontWeight: '700',
             cursor: locating ? 'wait' : 'pointer',
           }}
         >
-          <Navigation size={13} />
-          {locating ? 'Locating GPS...' : 'Use Current GPS Location'}
+          <Navigation size={14} />
+          {locating ? 'Locating...' : 'Use Current GPS Location'}
         </button>
 
         <a
@@ -140,11 +160,29 @@ const PollachiDeliveryMap = ({ customerForm, setCustomerForm, compact = false })
             fontWeight: '600',
             color: '#FFFFFF',
             textDecoration: 'none',
+            padding: '6px 10px',
+            borderRadius: '9999px',
+            backgroundColor: 'rgba(255, 255, 255, 0.08)',
           }}
         >
           Open Maps <ExternalLink size={12} />
         </a>
       </div>
+
+      {selectedLocation?.areaLabel && (
+        <div
+          style={{
+            fontSize: '12px',
+            color: 'var(--color-saffron-gold)',
+            fontWeight: '600',
+            backgroundColor: 'rgba(212, 168, 83, 0.1)',
+            padding: '6px 10px',
+            borderRadius: '8px',
+          }}
+        >
+          📍 {selectedLocation.areaLabel}
+        </div>
+      )}
 
       {geoError && (
         <div style={{ fontSize: '11.5px', color: '#fca5a5', lineHeight: 1.4 }}>
