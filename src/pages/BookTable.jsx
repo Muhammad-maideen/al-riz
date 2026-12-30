@@ -88,7 +88,7 @@ const BookTable = () => {
         style={{
           position: 'relative',
           zIndex: 2,
-          padding: '0px 5% 36px',
+          padding: isMobileApp ? '12px 5% 36px' : '112px 5% 48px',
           maxWidth: '1400px',
           margin: '0px auto',
         }}
@@ -196,20 +196,23 @@ const BookTable = () => {
                 </>
               ) : (
                 <>
-                  {/* Minimal Search & Category Filter Row */}
+                  {/* Desktop Search & Category Filter Bar (Positioned cleanly below Navbar) */}
                   <div
                     style={{
                       display: 'flex',
                       flexWrap: 'wrap',
                       alignItems: 'center',
                       justifyContent: 'space-between',
-                      gap: '14px',
-                      marginBottom: '24px',
-                      paddingBottom: '14px',
-                      borderBottom: '1px solid rgba(242, 168, 29, 0.22)',
+                      gap: '16px',
+                      marginBottom: '28px',
+                      padding: '14px 18px',
+                      borderRadius: '14px',
+                      backgroundColor: 'rgba(13, 38, 24, 0.85)',
+                      border: '1px solid rgba(212, 168, 83, 0.25)',
+                      boxShadow: '0 8px 24px rgba(0, 0, 0, 0.25)',
                     }}
                   >
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '18px' }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                       {[
                         { id: 'all', title: 'All' },
                         ...publicCategories.map((c) => ({ id: c.id, title: c.title })),
@@ -221,20 +224,17 @@ const BookTable = () => {
                             type="button"
                             onClick={() => setActiveCategory(tab.id)}
                             style={{
-                              background: 'none',
-                              border: 'none',
-                              borderBottom: active
-                                ? '2px solid var(--color-saffron-gold)'
-                                : '2px solid transparent',
-                              padding: '4px 0',
-                              color: active
-                                ? 'var(--color-saffron-gold)'
-                                : 'var(--color-muted-cream)',
-                              fontSize: '13px',
+                              background: active ? 'var(--color-saffron-gold)' : 'rgba(255, 255, 255, 0.05)',
+                              border: active ? '1px solid var(--color-saffron-gold)' : '1px solid rgba(212, 168, 83, 0.2)',
+                              borderRadius: '9999px',
+                              padding: '6px 14px',
+                              color: active ? '#061B0F' : 'var(--color-muted-cream)',
+                              fontSize: '12px',
                               fontWeight: active ? '700' : '500',
-                              letterSpacing: '0.06em',
+                              letterSpacing: '0.05em',
                               textTransform: 'uppercase',
                               cursor: 'pointer',
+                              transition: 'all 0.2s ease',
                             }}
                           >
                             {tab.title}
@@ -243,13 +243,13 @@ const BookTable = () => {
                       })}
                     </div>
 
-                    <div style={{ position: 'relative', minWidth: 0, flex: '1 1 200px' }}>
+                    <div style={{ position: 'relative', minWidth: '220px', flex: '0 1 280px' }}>
                       <Search
-                        size={14}
+                        size={15}
                         color="var(--color-saffron-gold)"
                         style={{
                           position: 'absolute',
-                          left: '10px',
+                          left: '12px',
                           top: '50%',
                           transform: 'translateY(-50%)',
                         }}
@@ -258,14 +258,14 @@ const BookTable = () => {
                         type="text"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        placeholder="Filter biryani, parotta, 65, phirni..."
+                        placeholder="Search biryani, parotta, 65..."
                         style={{
                           width: '100%',
                           boxSizing: 'border-box',
-                          padding: '7px 10px 7px 32px',
-                          backgroundColor: 'rgba(255, 255, 255, 0.04)',
-                          border: '1px solid rgba(242, 168, 29, 0.25)',
-                          borderRadius: '6px',
+                          padding: '8px 12px 8px 36px',
+                          backgroundColor: 'rgba(0, 0, 0, 0.28)',
+                          border: '1px solid rgba(212, 168, 83, 0.3)',
+                          borderRadius: '9999px',
                           color: '#FFF',
                           fontSize: '13px',
                           outline: 'none',
