@@ -195,55 +195,31 @@ const BookTable = () => {
                   </div>
                 </>
               ) : (
-                <>
-                  {/* Desktop Search & Category Filter Bar (Positioned cleanly below Navbar) */}
-                  <div
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    gap: '24px',
+                  }}
+                >
+                  {/* Desktop Fixed/Sticky Left Filter Sidebar */}
+                  <aside
                     style={{
+                      position: 'sticky',
+                      top: '112px',
+                      width: '240px',
+                      flexShrink: 0,
                       display: 'flex',
-                      flexWrap: 'wrap',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: '16px',
-                      marginBottom: '28px',
-                      padding: '14px 18px',
+                      flexDirection: 'column',
+                      gap: '14px',
+                      padding: '16px',
                       borderRadius: '14px',
-                      backgroundColor: 'rgba(13, 38, 24, 0.85)',
+                      backgroundColor: 'rgba(13, 38, 24, 0.9)',
                       border: '1px solid rgba(212, 168, 83, 0.25)',
                       boxShadow: '0 8px 24px rgba(0, 0, 0, 0.25)',
                     }}
                   >
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                      {[
-                        { id: 'all', title: 'All' },
-                        ...publicCategories.map((c) => ({ id: c.id, title: c.title })),
-                      ].map((tab) => {
-                        const active = effectiveCategory === tab.id;
-                        return (
-                          <button
-                            key={tab.id}
-                            type="button"
-                            onClick={() => setActiveCategory(tab.id)}
-                            style={{
-                              background: active ? 'var(--color-saffron-gold)' : 'rgba(255, 255, 255, 0.05)',
-                              border: active ? '1px solid var(--color-saffron-gold)' : '1px solid rgba(212, 168, 83, 0.2)',
-                              borderRadius: '9999px',
-                              padding: '6px 14px',
-                              color: active ? '#061B0F' : 'var(--color-muted-cream)',
-                              fontSize: '12px',
-                              fontWeight: active ? '700' : '500',
-                              letterSpacing: '0.05em',
-                              textTransform: 'uppercase',
-                              cursor: 'pointer',
-                              transition: 'all 0.2s ease',
-                            }}
-                          >
-                            {tab.title}
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    <div style={{ position: 'relative', minWidth: '220px', flex: '0 1 280px' }}>
+                    <div style={{ position: 'relative', width: '100%' }}>
                       <Search
                         size={15}
                         color="var(--color-saffron-gold)"
@@ -258,7 +234,7 @@ const BookTable = () => {
                         type="text"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        placeholder="Search biryani, parotta, 65..."
+                        placeholder="Search dishes..."
                         style={{
                           width: '100%',
                           boxSizing: 'border-box',
@@ -272,11 +248,45 @@ const BookTable = () => {
                         }}
                       />
                     </div>
-                  </div>
+
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                      {[
+                        { id: 'all', title: 'All' },
+                        ...publicCategories.map((c) => ({ id: c.id, title: c.title })),
+                      ].map((tab) => {
+                        const active = effectiveCategory === tab.id;
+                        return (
+                          <button
+                            key={tab.id}
+                            type="button"
+                            onClick={() => setActiveCategory(tab.id)}
+                            style={{
+                              width: '100%',
+                              textAlign: 'left',
+                              background: active ? 'var(--color-saffron-gold)' : 'rgba(255, 255, 255, 0.04)',
+                              border: active ? '1px solid var(--color-saffron-gold)' : '1px solid rgba(212, 168, 83, 0.16)',
+                              borderRadius: '10px',
+                              padding: '8px 12px',
+                              color: active ? '#061B0F' : 'var(--color-muted-cream)',
+                              fontSize: '12px',
+                              fontWeight: active ? '700' : '500',
+                              letterSpacing: '0.04em',
+                              textTransform: 'uppercase',
+                              cursor: 'pointer',
+                              transition: 'all 0.2s ease',
+                            }}
+                          >
+                            {tab.title}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </aside>
 
                   {/* Alternating Cream Menu Cards */}
                   <div
                     className={`menu-strip-wrap${cart.length === 0 ? ' is-fullscreen' : ''}`}
+                    style={{ flex: 1, minWidth: 0 }}
                   >
                     {filteredCategories.map((category, catIdx) => (
                       <div
@@ -419,7 +429,7 @@ const BookTable = () => {
                       </div>
                     ))}
                   </div>
-                </>
+                </div>
               )}
             </div>
 
